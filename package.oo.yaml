@@ -6,3 +6,6 @@ scripts:
     npm install
     poetry install --no-root
 icon: ./icon.png
+name: chat-craft
+repository: https://github.com/oomol-flows/chart-craft.git
+releaseNotes: init
