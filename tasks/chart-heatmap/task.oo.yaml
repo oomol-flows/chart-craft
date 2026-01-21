@@ -25,6 +25,9 @@ inputs_def:
     description: "Value field name for heatmap intensity"
     nullable: false
 
+  - group: Chart Options
+    collapsed: true
+
   - handle: title
     json_schema:
       type: string
@@ -41,7 +44,7 @@ inputs_def:
         - "categorical"
     description: "Color scale type"
     nullable: true
-    value: "sequential"
+    value: null
 
   - handle: colorScheme
     json_schema:
@@ -55,14 +58,17 @@ inputs_def:
         - "RdYlGn"
     description: "Color scheme for heatmap"
     nullable: true
-    value: "Blues"
+    value: null
 
   - handle: showValues
     json_schema:
       type: boolean
     description: "Show values in cells"
     nullable: true
-    value: false
+    value: null
+
+  - group: Output Options
+    collapsed: true
 
   - handle: outputFormat
     json_schema:
@@ -73,7 +79,7 @@ inputs_def:
         - "html"
     description: "Output format"
     nullable: true
-    value: "html"
+    value: null
 
   - handle: outputPath
     json_schema:
@@ -104,21 +110,21 @@ inputs_def:
         - "seaborn"
     description: "Chart theme"
     nullable: true
-    value: "plotly_white"
+    value: null
 
   - handle: width
     json_schema:
       type: number
     description: "Chart width in pixels"
     nullable: true
-    value: 800
+    value: null
 
   - handle: height
     json_schema:
       type: number
     description: "Chart height in pixels"
     nullable: true
-    value: 600
+    value: null
 
 outputs_def:
   - handle: filePath

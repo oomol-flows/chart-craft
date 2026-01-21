@@ -25,6 +25,9 @@ inputs_def:
     description: "Flow value field name"
     nullable: false
 
+  - group: Chart Options
+    collapsed: true
+
   - handle: color_field
     json_schema:
       type: string
@@ -39,13 +42,33 @@ inputs_def:
     nullable: true
     value: null
 
+  - handle: node_thickness
+    json_schema:
+      type: number
+    description: "Node thickness in pixels"
+    nullable: true
+    value: null
+
+  - handle: node_pad
+    json_schema:
+      type: number
+    description: "Padding between nodes in pixels"
+    nullable: true
+    value: null
+
+  - group: Output Options
+    collapsed: true
+
   - handle: output_format
     json_schema:
       type: string
-      enum: ["png", "svg", "html"]
+      enum:
+        - "png"
+        - "svg"
+        - "html"
     description: "Output format (png, svg, html)"
     nullable: true
-    value: "html"
+    value: null
 
   - handle: output_path
     json_schema:
@@ -57,38 +80,28 @@ inputs_def:
   - handle: theme
     json_schema:
       type: string
-      enum: ["plotly", "plotly_white", "plotly_dark", "seaborn"]
+      enum:
+        - "plotly"
+        - "plotly_white"
+        - "plotly_dark"
+        - "seaborn"
     description: "Chart theme"
     nullable: true
-    value: "plotly_white"
+    value: null
 
   - handle: width
     json_schema:
       type: number
     description: "Chart width in pixels"
     nullable: true
-    value: 1000
+    value: null
 
   - handle: height
     json_schema:
       type: number
     description: "Chart height in pixels"
     nullable: true
-    value: 600
-
-  - handle: node_thickness
-    json_schema:
-      type: number
-    description: "Node thickness in pixels"
-    nullable: true
-    value: 20
-
-  - handle: node_pad
-    json_schema:
-      type: number
-    description: "Padding between nodes in pixels"
-    nullable: true
-    value: 15
+    value: null
 
 outputs_def:
   - handle: file_path

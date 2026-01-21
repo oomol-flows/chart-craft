@@ -19,6 +19,9 @@ inputs_def:
     description: "Y-axis field"
     nullable: false
 
+  - group: Chart Style
+    collapsed: true
+
   - handle: size
     json_schema:
       type: string
@@ -37,28 +40,28 @@ inputs_def:
     json_schema:
       type: boolean
     description: "Show trend line"
-    value: false
+    value: null
     nullable: true
 
   - handle: showCorrelation
     json_schema:
       type: boolean
     description: "Show correlation coefficient"
-    value: false
+    value: null
     nullable: true
 
   - handle: pointSize
     json_schema:
       type: number
     description: "Point size in pixels"
-    value: 8
+    value: null
     nullable: true
 
   - handle: pointOpacity
     json_schema:
       type: number
     description: "Point opacity (0-1)"
-    value: 0.7
+    value: null
     nullable: true
 
   - handle: title
@@ -82,12 +85,18 @@ inputs_def:
     nullable: true
     value: null
 
+  - group: Output Options
+    collapsed: true
+
   - handle: outputFormat
     json_schema:
       type: string
-      enum: ["png", "svg", "html"]
+      enum:
+        - "png"
+        - "svg"
+        - "html"
     description: "Output format"
-    value: "html"
+    value: null
     nullable: true
 
   - handle: outputPath
@@ -100,23 +109,26 @@ inputs_def:
   - handle: theme
     json_schema:
       type: string
-      enum: ["default", "dark", "light"]
+      enum:
+        - "default"
+        - "dark"
+        - "light"
     description: "Chart theme"
-    value: "default"
+    value: null
     nullable: true
 
   - handle: width
     json_schema:
       type: number
     description: "Chart width in pixels"
-    value: 800
+    value: null
     nullable: true
 
   - handle: height
     json_schema:
       type: number
     description: "Chart height in pixels"
-    value: 600
+    value: null
     nullable: true
 
 outputs_def:
@@ -143,4 +155,5 @@ executor:
 
 title: "Scatter Chart"
 icon: ":carbon:chart-scatter:"
-description: "Create scatter plots or bubble charts to analyze correlations between variables, with trend line support"
+description: "Create scatter plots or bubble charts to analyze correlations
+  between variables, with trend line support"

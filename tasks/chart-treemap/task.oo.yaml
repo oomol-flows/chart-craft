@@ -26,6 +26,9 @@ inputs_def:
     nullable: true
     value: null
 
+  - group: Chart Options
+    collapsed: true
+
   - handle: color_field
     json_schema:
       type: string
@@ -40,13 +43,41 @@ inputs_def:
     nullable: true
     value: null
 
+  - handle: color_scale
+    json_schema:
+      type: string
+      enum:
+        - "Viridis"
+        - "Cividis"
+        - "Blues"
+        - "Greens"
+        - "Reds"
+        - "RdYlGn"
+        - "RdYlBu"
+    description: "Color scale for treemap"
+    nullable: true
+    value: null
+
+  - handle: show_values
+    json_schema:
+      type: boolean
+    description: "Show values on the treemap"
+    nullable: true
+    value: null
+
+  - group: Output Options
+    collapsed: true
+
   - handle: output_format
     json_schema:
       type: string
-      enum: ["png", "svg", "html"]
+      enum:
+        - "png"
+        - "svg"
+        - "html"
     description: "Output format (png, svg, html)"
     nullable: true
-    value: "html"
+    value: null
 
   - handle: output_path
     json_schema:
@@ -58,39 +89,28 @@ inputs_def:
   - handle: theme
     json_schema:
       type: string
-      enum: ["plotly", "plotly_white", "plotly_dark", "seaborn"]
+      enum:
+        - "plotly"
+        - "plotly_white"
+        - "plotly_dark"
+        - "seaborn"
     description: "Chart theme"
     nullable: true
-    value: "plotly_white"
+    value: null
 
   - handle: width
     json_schema:
       type: number
     description: "Chart width in pixels"
     nullable: true
-    value: 800
+    value: null
 
   - handle: height
     json_schema:
       type: number
     description: "Chart height in pixels"
     nullable: true
-    value: 600
-
-  - handle: color_scale
-    json_schema:
-      type: string
-      enum: ["Viridis", "Cividis", "Blues", "Greens", "Reds", "RdYlGn", "RdYlBu"]
-    description: "Color scale for treemap"
-    nullable: true
-    value: "Viridis"
-
-  - handle: show_values
-    json_schema:
-      type: boolean
-    description: "Show values on the treemap"
-    nullable: true
-    value: true
+    value: null
 
 outputs_def:
   - handle: file_path

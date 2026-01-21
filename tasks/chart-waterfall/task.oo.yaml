@@ -26,6 +26,9 @@ inputs_def:
     nullable: true
     value: null
 
+  - group: Chart Options
+    collapsed: true
+
   - handle: title
     json_schema:
       type: string
@@ -47,13 +50,33 @@ inputs_def:
     nullable: true
     value: null
 
+  - handle: show_connector
+    json_schema:
+      type: boolean
+    description: "Show connector lines between bars"
+    nullable: true
+    value: null
+
+  - handle: show_total
+    json_schema:
+      type: boolean
+    description: "Show total bar at the end"
+    nullable: true
+    value: null
+
+  - group: Output Options
+    collapsed: true
+
   - handle: output_format
     json_schema:
       type: string
-      enum: ["png", "svg", "html"]
+      enum:
+        - "png"
+        - "svg"
+        - "html"
     description: "Output format (png, svg, html)"
     nullable: true
-    value: "html"
+    value: null
 
   - handle: output_path
     json_schema:
@@ -65,38 +88,28 @@ inputs_def:
   - handle: theme
     json_schema:
       type: string
-      enum: ["plotly", "plotly_white", "plotly_dark", "seaborn"]
+      enum:
+        - "plotly"
+        - "plotly_white"
+        - "plotly_dark"
+        - "seaborn"
     description: "Chart theme"
     nullable: true
-    value: "plotly_white"
+    value: null
 
   - handle: width
     json_schema:
       type: number
     description: "Chart width in pixels"
     nullable: true
-    value: 800
+    value: null
 
   - handle: height
     json_schema:
       type: number
     description: "Chart height in pixels"
     nullable: true
-    value: 600
-
-  - handle: show_connector
-    json_schema:
-      type: boolean
-    description: "Show connector lines between bars"
-    nullable: true
-    value: true
-
-  - handle: show_total
-    json_schema:
-      type: boolean
-    description: "Show total bar at the end"
-    nullable: true
-    value: true
+    value: null
 
 outputs_def:
   - handle: file_path

@@ -21,6 +21,9 @@ inputs_def:
     description: "Y-axis field(s) - can specify multiple series"
     nullable: false
 
+  - group: Chart Style
+    collapsed: true
+
   - handle: title
     json_schema:
       type: string
@@ -33,21 +36,21 @@ inputs_def:
       type: boolean
     description: "Create stacked area chart"
     nullable: true
-    value: false
+    value: null
 
   - handle: normalized
     json_schema:
       type: boolean
     description: "Normalize to 100% (percent stacked)"
     nullable: true
-    value: false
+    value: null
 
   - handle: smooth
     json_schema:
       type: boolean
     description: "Smooth curve lines"
     nullable: true
-    value: false
+    value: null
 
   - handle: opacity
     json_schema:
@@ -56,15 +59,21 @@ inputs_def:
       maximum: 1
     description: "Fill opacity (0-1)"
     nullable: true
-    value: 0.6
+    value: null
+
+  - group: Output Options
+    collapsed: true
 
   - handle: outputFormat
     json_schema:
       type: string
-      enum: ["png", "svg", "html"]
+      enum:
+        - "png"
+        - "svg"
+        - "html"
     description: "Output format"
     nullable: true
-    value: "html"
+    value: null
 
   - handle: outputPath
     json_schema:
@@ -73,11 +82,14 @@ inputs_def:
       ui:options:
         filters:
           - name: PNG
-            extensions: [png]
+            extensions:
+              - png
           - name: SVG
-            extensions: [svg]
+            extensions:
+              - svg
           - name: HTML
-            extensions: [html]
+            extensions:
+              - html
     description: "Output file path"
     nullable: true
     value: null
@@ -85,24 +97,28 @@ inputs_def:
   - handle: theme
     json_schema:
       type: string
-      enum: ["plotly", "plotly_white", "plotly_dark", "seaborn"]
+      enum:
+        - "plotly"
+        - "plotly_white"
+        - "plotly_dark"
+        - "seaborn"
     description: "Chart theme"
     nullable: true
-    value: "plotly_white"
+    value: null
 
   - handle: width
     json_schema:
       type: number
     description: "Chart width in pixels"
     nullable: true
-    value: 800
+    value: null
 
   - handle: height
     json_schema:
       type: number
     description: "Chart height in pixels"
     nullable: true
-    value: 600
+    value: null
 
 outputs_def:
   - handle: filePath

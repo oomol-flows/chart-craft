@@ -5,19 +5,22 @@ inputs_def:
     description: "Current value to display"
     nullable: false
 
+  - group: Gauge Configuration
+    collapsed: true
+
   - handle: min_value
     json_schema:
       type: number
     description: "Minimum value of the gauge"
     nullable: true
-    value: 0
+    value: null
 
   - handle: max_value
     json_schema:
       type: number
     description: "Maximum value of the gauge"
     nullable: true
-    value: 100
+    value: null
 
   - handle: target_value
     json_schema:
@@ -43,10 +46,14 @@ inputs_def:
   - handle: gauge_type
     json_schema:
       type: string
-      enum: ["indicator", "angular", "bullet"]
-    description: "Gauge type (indicator=number+delta, angular=circular, bullet=horizontal bar)"
+      enum:
+        - "indicator"
+        - "angular"
+        - "bullet"
+    description: "Gauge type (indicator=number+delta, angular=circular,
+      bullet=horizontal bar)"
     nullable: true
-    value: "angular"
+    value: null
 
   - handle: color_ranges
     json_schema:
@@ -64,13 +71,19 @@ inputs_def:
     nullable: true
     value: null
 
+  - group: Output Options
+    collapsed: true
+
   - handle: output_format
     json_schema:
       type: string
-      enum: ["png", "svg", "html"]
+      enum:
+        - "png"
+        - "svg"
+        - "html"
     description: "Output format (png, svg, html)"
     nullable: true
-    value: "html"
+    value: null
 
   - handle: output_path
     json_schema:
@@ -82,24 +95,28 @@ inputs_def:
   - handle: theme
     json_schema:
       type: string
-      enum: ["plotly", "plotly_white", "plotly_dark", "seaborn"]
+      enum:
+        - "plotly"
+        - "plotly_white"
+        - "plotly_dark"
+        - "seaborn"
     description: "Chart theme"
     nullable: true
-    value: "plotly_white"
+    value: null
 
   - handle: width
     json_schema:
       type: number
     description: "Chart width in pixels"
     nullable: true
-    value: 600
+    value: null
 
   - handle: height
     json_schema:
       type: number
     description: "Chart height in pixels"
     nullable: true
-    value: 400
+    value: null
 
 outputs_def:
   - handle: file_path

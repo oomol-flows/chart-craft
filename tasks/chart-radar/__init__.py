@@ -6,13 +6,13 @@ class Inputs(typing.TypedDict):
     values: list[str]
     series_field: str | None
     title: str | None
+    fill_area: bool | None
+    range_max: float | None
     output_format: typing.Literal["png", "svg", "html"] | None
     output_path: str | None
     theme: typing.Literal["plotly", "plotly_white", "plotly_dark", "seaborn"] | None
     width: float | None
     height: float | None
-    fill_area: bool | None
-    range_max: float | None
 class Outputs(typing.TypedDict):
     file_path: typing.NotRequired[str]
     base64: typing.NotRequired[str]

@@ -8,13 +8,13 @@ class Inputs(typing.TypedDict):
     title: str | None
     x_axis_label: str | None
     y_axis_label: str | None
+    show_connector: bool | None
+    show_total: bool | None
     output_format: typing.Literal["png", "svg", "html"] | None
     output_path: str | None
     theme: typing.Literal["plotly", "plotly_white", "plotly_dark", "seaborn"] | None
     width: float | None
     height: float | None
-    show_connector: bool | None
-    show_total: bool | None
 class Outputs(typing.TypedDict):
     file_path: typing.NotRequired[str]
     base64: typing.NotRequired[str]

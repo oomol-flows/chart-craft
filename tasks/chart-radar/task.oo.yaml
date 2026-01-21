@@ -24,6 +24,9 @@ inputs_def:
     description: "Value field names for each series"
     nullable: false
 
+  - group: Chart Options
+    collapsed: true
+
   - handle: series_field
     json_schema:
       type: string
@@ -38,13 +41,34 @@ inputs_def:
     nullable: true
     value: null
 
+  - handle: fill_area
+    json_schema:
+      type: boolean
+    description: "Fill the area under the radar line"
+    nullable: true
+    value: null
+
+  - handle: range_max
+    json_schema:
+      type: number
+    description: "Maximum value for the radar chart range (auto-calculated if not
+      specified)"
+    nullable: true
+    value: null
+
+  - group: Output Options
+    collapsed: true
+
   - handle: output_format
     json_schema:
       type: string
-      enum: ["png", "svg", "html"]
+      enum:
+        - "png"
+        - "svg"
+        - "html"
     description: "Output format (png, svg, html)"
     nullable: true
-    value: "html"
+    value: null
 
   - handle: output_path
     json_schema:
@@ -56,36 +80,26 @@ inputs_def:
   - handle: theme
     json_schema:
       type: string
-      enum: ["plotly", "plotly_white", "plotly_dark", "seaborn"]
+      enum:
+        - "plotly"
+        - "plotly_white"
+        - "plotly_dark"
+        - "seaborn"
     description: "Chart theme"
     nullable: true
-    value: "plotly_white"
+    value: null
 
   - handle: width
     json_schema:
       type: number
     description: "Chart width in pixels"
     nullable: true
-    value: 800
+    value: null
 
   - handle: height
     json_schema:
       type: number
     description: "Chart height in pixels"
-    nullable: true
-    value: 600
-
-  - handle: fill_area
-    json_schema:
-      type: boolean
-    description: "Fill the area under the radar line"
-    nullable: true
-    value: true
-
-  - handle: range_max
-    json_schema:
-      type: number
-    description: "Maximum value for the radar chart range (auto-calculated if not specified)"
     nullable: true
     value: null
 

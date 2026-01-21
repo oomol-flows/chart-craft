@@ -19,39 +19,42 @@ inputs_def:
     description: "Y-axis field (value field)"
     nullable: false
 
+  - group: Chart Style
+    collapsed: true
+
   - handle: smooth
     json_schema:
       type: boolean
     description: "Whether to smooth the curve"
-    value: false
+    value: null
     nullable: true
 
   - handle: showPoints
     json_schema:
       type: boolean
     description: "Whether to show data points"
-    value: true
+    value: null
     nullable: true
 
   - handle: fillArea
     json_schema:
       type: boolean
     description: "Fill area under the curve (area chart)"
-    value: false
+    value: null
     nullable: true
 
   - handle: showTrend
     json_schema:
       type: boolean
     description: "Show trend line"
-    value: false
+    value: null
     nullable: true
 
   - handle: lineWidth
     json_schema:
       type: number
     description: "Line width in pixels"
-    value: 2
+    value: null
     nullable: true
 
   - handle: title
@@ -75,12 +78,18 @@ inputs_def:
     nullable: true
     value: null
 
+  - group: Output Options
+    collapsed: true
+
   - handle: outputFormat
     json_schema:
       type: string
-      enum: ["png", "svg", "html"]
+      enum:
+        - "png"
+        - "svg"
+        - "html"
     description: "Output format"
-    value: "html"
+    value: null
     nullable: true
 
   - handle: outputPath
@@ -93,23 +102,26 @@ inputs_def:
   - handle: theme
     json_schema:
       type: string
-      enum: ["default", "dark", "light"]
+      enum:
+        - "default"
+        - "dark"
+        - "light"
     description: "Chart theme"
-    value: "default"
+    value: null
     nullable: true
 
   - handle: width
     json_schema:
       type: number
     description: "Chart width in pixels"
-    value: 800
+    value: null
     nullable: true
 
   - handle: height
     json_schema:
       type: number
     description: "Chart height in pixels"
-    value: 600
+    value: null
     nullable: true
 
 outputs_def:
@@ -136,4 +148,5 @@ executor:
 
 title: "Line Chart"
 icon: ":carbon:chart-line:"
-description: "Create line charts to display trends and changes over time, with support for smooth curves and area fill"
+description: "Create line charts to display trends and changes over time, with
+  support for smooth curves and area fill"

@@ -9,14 +9,14 @@ class Inputs(typing.TypedDict):
     title: str | None
     xAxisLabel: str | None
     yAxisLabel: str | None
+    interactive: bool | None
+    showLegend: bool | None
+    showGrid: bool | None
     outputFormat: typing.Literal["png", "svg", "html", "json"] | None
     outputPath: str | None
     width: float | None
     height: float | None
     theme: typing.Literal["default", "dark", "light", "colorful"] | None
-    interactive: bool | None
-    showLegend: bool | None
-    showGrid: bool | None
 class Outputs(typing.TypedDict):
     chartType: typing.NotRequired[str]
     filePath: typing.NotRequired[str]

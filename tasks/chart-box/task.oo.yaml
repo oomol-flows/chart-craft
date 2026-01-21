@@ -20,6 +20,9 @@ inputs_def:
     description: "Numeric value field"
     nullable: false
 
+  - group: Chart Options
+    collapsed: true
+
   - handle: title
     json_schema:
       type: string
@@ -35,21 +38,24 @@ inputs_def:
         - "horizontal"
     description: "Box plot orientation"
     nullable: true
-    value: "vertical"
+    value: null
 
   - handle: showOutliers
     json_schema:
       type: boolean
     description: "Show outlier points"
     nullable: true
-    value: true
+    value: null
 
   - handle: showMean
     json_schema:
       type: boolean
     description: "Show mean marker"
     nullable: true
-    value: false
+    value: null
+
+  - group: Output Options
+    collapsed: true
 
   - handle: outputFormat
     json_schema:
@@ -60,7 +66,7 @@ inputs_def:
         - "html"
     description: "Output format"
     nullable: true
-    value: "html"
+    value: null
 
   - handle: outputPath
     json_schema:
@@ -91,21 +97,21 @@ inputs_def:
         - "seaborn"
     description: "Chart theme"
     nullable: true
-    value: "plotly_white"
+    value: null
 
   - handle: width
     json_schema:
       type: number
     description: "Chart width in pixels"
     nullable: true
-    value: 800
+    value: null
 
   - handle: height
     json_schema:
       type: number
     description: "Chart height in pixels"
     nullable: true
-    value: 600
+    value: null
 
 outputs_def:
   - handle: filePath
