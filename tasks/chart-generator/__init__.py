@@ -1,30 +1,28 @@
 #region generated meta
 import typing
-
-class Inputs(typing.TypedDict, total=False):
+class Inputs(typing.TypedDict):
     data: list[dict]
-    chartType: str
-    x: str
-    y: str
-    series: str
-    title: str
-    xAxisLabel: str
-    yAxisLabel: str
-    outputFormat: str
-    outputPath: str
-    width: int
-    height: int
-    theme: str
-    interactive: bool
-    showLegend: bool
-    showGrid: bool
-
+    chartType: typing.Literal["auto", "bar", "line", "pie", "scatter", "heatmap", "box", "area"] | None
+    x: str | None
+    y: str | None
+    series: str | None
+    title: str | None
+    xAxisLabel: str | None
+    yAxisLabel: str | None
+    outputFormat: typing.Literal["png", "svg", "html", "json"] | None
+    outputPath: str | None
+    width: float | None
+    height: float | None
+    theme: typing.Literal["default", "dark", "light", "colorful"] | None
+    interactive: bool | None
+    showLegend: bool | None
+    showGrid: bool | None
 class Outputs(typing.TypedDict):
-    chartType: str
-    filePath: str
-    success: bool
-    recommendation: str
-    metadata: dict
+    chartType: typing.NotRequired[str]
+    filePath: typing.NotRequired[str]
+    success: typing.NotRequired[bool]
+    recommendation: typing.NotRequired[str]
+    metadata: typing.NotRequired[dict]
 #endregion
 
 from oocana import Context

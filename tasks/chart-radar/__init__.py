@@ -1,26 +1,24 @@
 #region generated meta
 import typing
-
 class Inputs(typing.TypedDict):
-    data: list[dict[str, typing.Any]]
-    categories: typing.Optional[list[str]]
+    data: list[dict]
+    categories: list[str] | None
     values: list[str]
-    series_field: typing.Optional[str]
-    title: typing.Optional[str]
-    output_format: typing.Optional[str]
-    output_path: typing.Optional[str]
-    theme: typing.Optional[str]
-    width: typing.Optional[int]
-    height: typing.Optional[int]
-    fill_area: typing.Optional[bool]
-    range_max: typing.Optional[float]
-
+    series_field: str | None
+    title: str | None
+    output_format: typing.Literal["png", "svg", "html"] | None
+    output_path: str | None
+    theme: typing.Literal["plotly", "plotly_white", "plotly_dark", "seaborn"] | None
+    width: float | None
+    height: float | None
+    fill_area: bool | None
+    range_max: float | None
 class Outputs(typing.TypedDict):
-    file_path: str
-    base64: str
-    html: str
-    success: bool
-    metadata: dict[str, typing.Any]
+    file_path: typing.NotRequired[str]
+    base64: typing.NotRequired[str]
+    html: typing.NotRequired[str]
+    success: typing.NotRequired[bool]
+    metadata: typing.NotRequired[dict]
 #endregion
 
 from oocana import Context

@@ -1,11 +1,8 @@
 #region generated meta
 import typing
-
-class Inputs(typing.TypedDict):
-    pass
-
+Inputs = typing.Dict[str, typing.Any]
 class Outputs(typing.TypedDict):
-    correlation_data: list[dict]
+    correlation_data: typing.NotRequired[list[dict]]
 #endregion
 
 from oocana import Context

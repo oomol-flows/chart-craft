@@ -1,28 +1,26 @@
 #region generated meta
 import typing
-
-class Inputs(typing.TypedDict, total=False):
+class Inputs(typing.TypedDict):
     data: list[dict]
     x: str
     y: str
-    smooth: bool
-    showPoints: bool
-    fillArea: bool
-    showTrend: bool
-    lineWidth: int
-    title: str
-    xAxisLabel: str
-    yAxisLabel: str
-    outputFormat: str
-    outputPath: str
-    theme: str
-    width: int
-    height: int
-
+    smooth: bool | None
+    showPoints: bool | None
+    fillArea: bool | None
+    showTrend: bool | None
+    lineWidth: float | None
+    title: str | None
+    xAxisLabel: str | None
+    yAxisLabel: str | None
+    outputFormat: typing.Literal["png", "svg", "html"] | None
+    outputPath: str | None
+    theme: typing.Literal["default", "dark", "light"] | None
+    width: float | None
+    height: float | None
 class Outputs(typing.TypedDict):
-    filePath: str
-    success: bool
-    metadata: dict
+    filePath: typing.NotRequired[str]
+    success: typing.NotRequired[bool]
+    metadata: typing.NotRequired[dict]
 #endregion
 
 from oocana import Context

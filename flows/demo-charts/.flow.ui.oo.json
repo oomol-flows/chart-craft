@@ -1,4 +1,68 @@
 {
-  "version": "0.0.1",
-  "nodes": {}
+  "nodes": {
+    "+python#1": {
+      "rfNode": {
+        "position": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    "bar#1": {
+      "rfNode": {
+        "position": {
+          "x": 600,
+          "y": 0
+        }
+      }
+    },
+    "+python#2": {
+      "rfNode": {
+        "position": {
+          "x": 1200,
+          "y": 0
+        }
+      }
+    },
+    "line#1": {
+      "rfNode": {
+        "position": {
+          "x": 1800,
+          "y": 0
+        }
+      }
+    },
+    "+python#3": {
+      "rfNode": {
+        "position": {
+          "x": 2400,
+          "y": 0
+        }
+      }
+    },
+    "pie#1": {
+      "rfNode": {
+        "position": {
+          "x": 3000,
+          "y": 0
+        }
+      }
+    },
+    "+python#4": {
+      "rfNode": {
+        "position": {
+          "x": 3600,
+          "y": 0
+        }
+      }
+    },
+    "scatter#1": {
+      "rfNode": {
+        "position": {
+          "x": 4200,
+          "y": 0
+        }
+      }
+    }
+  }
 }

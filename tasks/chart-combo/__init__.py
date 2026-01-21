@@ -4,20 +4,19 @@ class Inputs(typing.TypedDict):
     data: list[dict]
     x: str
     series: list[dict]
-    title: typing.NotRequired[str]
-    dualAxis: typing.NotRequired[bool]
-    leftAxisLabel: typing.NotRequired[str]
-    rightAxisLabel: typing.NotRequired[str]
-    outputFormat: typing.NotRequired[str]
-    outputPath: typing.NotRequired[str]
-    theme: typing.NotRequired[str]
-    width: typing.NotRequired[float]
-    height: typing.NotRequired[float]
-
+    title: str | None
+    dualAxis: bool | None
+    leftAxisLabel: str | None
+    rightAxisLabel: str | None
+    outputFormat: typing.Literal["png", "svg", "html"] | None
+    outputPath: str | None
+    theme: typing.Literal["plotly", "plotly_white", "plotly_dark", "seaborn"] | None
+    width: float | None
+    height: float | None
 class Outputs(typing.TypedDict):
-    filePath: str
-    success: bool
-    metadata: dict
+    filePath: typing.NotRequired[str]
+    success: typing.NotRequired[bool]
+    metadata: typing.NotRequired[dict]
 #endregion
 
 from oocana import Context

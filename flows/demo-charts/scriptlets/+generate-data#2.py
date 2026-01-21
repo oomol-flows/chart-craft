@@ -1,11 +1,8 @@
 #region generated meta
 import typing
-
-class Inputs(typing.TypedDict):
-    pass
-
+Inputs = typing.Dict[str, typing.Any]
 class Outputs(typing.TypedDict):
-    time_series_data: list[dict]
+    time_series_data: typing.NotRequired[list[dict]]
 #endregion
 
 from oocana import Context

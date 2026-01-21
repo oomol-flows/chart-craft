@@ -1,4 +1,20 @@
 {
-  "version": "0.0.1",
-  "nodes": {}
+  "nodes": {
+    "+python#1": {
+      "rfNode": {
+        "position": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    "bar#1": {
+      "rfNode": {
+        "position": {
+          "x": 600,
+          "y": 0
+        }
+      }
+    }
+  }
 }
