@@ -1,61 +1,61 @@
 inputs_def:
   - handle: value
+    description: "%current-value-to-display%"
     json_schema:
       type: number
-    description: "Current value to display"
     nullable: false
 
   - group: Gauge Configuration
     collapsed: true
 
   - handle: min_value
+    description: "%minimum-value-of-the-gauge%"
     json_schema:
       type: number
-    description: "Minimum value of the gauge"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: max_value
+    description: "%maximum-value-of-the-gauge%"
     json_schema:
       type: number
-    description: "Maximum value of the gauge"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: target_value
+    description: "%target-value-optional-shown-as-threshold-line%"
     json_schema:
       type: number
-    description: "Target value (optional, shown as threshold line)"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: title
+    description: "%chart-title5%"
     json_schema:
       type: string
-    description: "Chart title"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: unit
+    description: "%unit-of-measurement-e-g-mb-km-h%"
     json_schema:
       type: string
-    description: "Unit of measurement (e.g., '%', 'MB', 'km/h')"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: gauge_type
+    description: "%gauge-type-indicator-number-delta-angular-circular-bullet-horizo%"
     json_schema:
       type: string
       enum:
-        - "indicator"
-        - "angular"
-        - "bullet"
-    description: "Gauge type (indicator=number+delta, angular=circular,
-      bullet=horizontal bar)"
-    nullable: true
+        - indicator
+        - angular
+        - bullet
     value: null
+    nullable: true
 
   - handle: color_ranges
+    description: "%color-ranges-for-the-gauge-e-g-green-yellow-red-zones%"
     json_schema:
       type: array
       items:
@@ -67,82 +67,81 @@ inputs_def:
             type: number
           color:
             type: string
-    description: "Color ranges for the gauge (e.g., green/yellow/red zones)"
-    nullable: true
     value: null
+    nullable: true
 
   - group: Output Options
     collapsed: true
 
   - handle: output_format
+    description: "%output-format-png-svg-html%"
     json_schema:
       type: string
       enum:
-        - "png"
-        - "svg"
-        - "html"
-    description: "Output format (png, svg, html)"
-    nullable: true
+        - png
+        - svg
+        - html
     value: null
+    nullable: true
 
   - handle: output_path
+    description: "%output-file-path9%"
     json_schema:
       type: string
-    description: "Output file path"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: theme
+    description: "%chart-theme5%"
     json_schema:
       type: string
       enum:
-        - "plotly"
-        - "plotly_white"
-        - "plotly_dark"
-        - "seaborn"
-    description: "Chart theme"
-    nullable: true
+        - plotly
+        - plotly_white
+        - plotly_dark
+        - seaborn
     value: null
+    nullable: true
 
   - handle: width
+    description: "%chart-width-in-pixels5%"
     json_schema:
       type: number
-    description: "Chart width in pixels"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: height
+    description: "%chart-height-in-pixels5%"
     json_schema:
       type: number
-    description: "Chart height in pixels"
-    nullable: true
     value: null
+    nullable: true
 
 outputs_def:
   - handle: file_path
+    description: "%output-file-path10%"
     json_schema:
       type: string
-    description: "Output file path"
 
   - handle: base64
+    description: "%base64-encoded-chart-for-image-formats%"
     json_schema:
       type: string
-    description: "Base64 encoded chart (for image formats)"
 
   - handle: html
+    description: "%html-content-for-html-format%"
     json_schema:
       type: string
-    description: "HTML content (for HTML format)"
 
   - handle: success
+    description: "%whether-the-chart-was-generated-successfully%"
     json_schema:
       type: boolean
-    description: "Whether the chart was generated successfully"
 
   - handle: metadata
+    description: "%chart-metadata5%"
     json_schema:
       type: object
-    description: "Chart metadata"
 
 executor:
   name: python
@@ -150,6 +149,6 @@ executor:
     entry: __init__.py
     spawn: false
 
-title: "Gauge Chart"
+title: "%gauge-chart%"
 icon: ":carbon:dashboard:"
-description: "Create gauge chart to display single KPI or metric with visual indicator"
+description: "%create-gauge-chart-to-display-single-kpi-or-metric-with-visual-i%"

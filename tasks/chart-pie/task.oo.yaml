@@ -1,116 +1,116 @@
 inputs_def:
   - handle: data
+    description: "%table-data-array3%"
     json_schema:
       type: array
       items:
         type: object
-    description: "Table data array"
     nullable: false
 
   - handle: category
+    description: "%category-field-slice-labels%"
     json_schema:
       type: string
-    description: "Category field (slice labels)"
     nullable: false
 
   - handle: value
+    description: "%value-field-slice-sizes%"
     json_schema:
       type: string
-    description: "Value field (slice sizes)"
     nullable: false
 
   - group: Chart Style
     collapsed: true
 
   - handle: chartType
+    description: "%pie-chart-or-donut-chart%"
     json_schema:
       type: string
       enum:
-        - "pie"
-        - "donut"
-    description: "Pie chart or donut chart"
-    value: null
+        - pie
+        - donut
+    value:
     nullable: true
 
   - handle: innerRadius
+    description: "%inner-radius-for-donut-chart-0-1%"
     json_schema:
       type: number
-    description: "Inner radius for donut chart (0-1)"
-    value: null
+    value:
     nullable: true
 
   - handle: showPercentage
+    description: "%show-percentage-labels%"
     json_schema:
       type: boolean
-    description: "Show percentage labels"
-    value: null
+    value:
     nullable: true
 
   - handle: showValues
+    description: "%show-value-labels%"
     json_schema:
       type: boolean
-    description: "Show value labels"
-    value: null
+    value:
     nullable: true
 
   - handle: minSlicePercent
+    description: "%minimum-slice-percentage-smaller-slices-merged-into-others%"
     json_schema:
       type: number
-    description: "Minimum slice percentage (smaller slices merged into 'Others')"
-    value: null
+    value:
     nullable: true
 
   - handle: title
+    description: "%chart-title10%"
     json_schema:
       type: string
-    description: "Chart title"
-    nullable: true
     value: null
+    nullable: true
 
   - group: Output Options
     collapsed: true
 
   - handle: outputFormat
+    description: "%output-format9%"
     json_schema:
       type: string
       enum:
-        - "png"
-        - "svg"
-        - "html"
-    description: "Output format"
-    value: null
+        - png
+        - svg
+        - html
+    value:
     nullable: true
 
   - handle: outputPath
+    description: "%output-file-path18%"
     json_schema:
       type: string
-    description: "Output file path"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: theme
+    description: "%chart-theme10%"
     json_schema:
       type: string
       enum:
-        - "default"
-        - "dark"
-        - "light"
-    description: "Chart theme"
-    value: null
+        - default
+        - dark
+        - light
+    value:
     nullable: true
 
   - handle: width
+    description: "%chart-width-in-pixels10%"
     json_schema:
       type: number
-    description: "Chart width in pixels"
-    value: null
+    value:
     nullable: true
 
   - handle: height
+    description: "%chart-height-in-pixels10%"
     json_schema:
       type: number
-    description: "Chart height in pixels"
-    value: null
+    value:
     nullable: true
 
 outputs_def:
@@ -135,7 +135,6 @@ executor:
     entry: __init__.py
     spawn: false
 
-title: "Pie Chart"
+title: "%pie-chart%"
 icon: ":carbon:chart-pie:"
-description: "Create pie or donut charts to show proportions and percentages,
-  with automatic grouping of small slices"
+description: "%create-pie-or-donut-charts-to-show-proportions-and-percentages-w%"

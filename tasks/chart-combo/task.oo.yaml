@@ -1,19 +1,20 @@
 inputs_def:
   - handle: data
+    description: "%table-data-for-combination-chart%"
     json_schema:
       type: array
       items:
         type: object
-    description: "Table data for combination chart"
     nullable: false
 
   - handle: x
+    description: "%x-axis-field-usually-time-or-category2%"
     json_schema:
       type: string
-    description: "X-axis field (usually time or category)"
     nullable: false
 
   - handle: series
+    description: "%series-configuration-with-chart-types-and-axis-assignments%"
     json_schema:
       type: array
       items:
@@ -24,67 +25,67 @@ inputs_def:
           chartType:
             type: string
             enum:
-              - "bar"
-              - "line"
-              - "area"
+              - bar
+              - line
+              - area
           yAxis:
             type: string
             enum:
-              - "left"
-              - "right"
+              - left
+              - right
           label:
             type: string
           color:
             type: string
-    description: "Series configuration with chart types and axis assignments"
     nullable: false
 
   - group: Chart Options
     collapsed: true
 
   - handle: title
+    description: "%chart-title4%"
     json_schema:
       type: string
-    description: "Chart title"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: dualAxis
+    description: "%enable-dual-y-axis%"
     json_schema:
       type: boolean
-    description: "Enable dual Y-axis"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: leftAxisLabel
+    description: "%left-y-axis-label%"
     json_schema:
       type: string
-    description: "Left Y-axis label"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: rightAxisLabel
+    description: "%right-y-axis-label%"
     json_schema:
       type: string
-    description: "Right Y-axis label"
-    nullable: true
     value: null
+    nullable: true
 
   - group: Output Options
     collapsed: true
 
   - handle: outputFormat
+    description: "%output-format4%"
     json_schema:
       type: string
       enum:
-        - "png"
-        - "svg"
-        - "html"
-    description: "Output format"
-    nullable: true
+        - png
+        - svg
+        - html
     value: null
+    nullable: true
 
   - handle: outputPath
+    description: "%output-file-path7%"
     json_schema:
       type: string
       ui:widget: save
@@ -99,49 +100,48 @@ inputs_def:
           - name: HTML
             extensions:
               - html
-    description: "Output file path"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: theme
+    description: "%chart-theme4%"
     json_schema:
       type: string
       enum:
-        - "plotly"
-        - "plotly_white"
-        - "plotly_dark"
-        - "seaborn"
-    description: "Chart theme"
-    nullable: true
+        - plotly
+        - plotly_white
+        - plotly_dark
+        - seaborn
     value: null
+    nullable: true
 
   - handle: width
+    description: "%chart-width-in-pixels4%"
     json_schema:
       type: number
-    description: "Chart width in pixels"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: height
+    description: "%chart-height-in-pixels4%"
     json_schema:
       type: number
-    description: "Chart height in pixels"
-    nullable: true
     value: null
+    nullable: true
 
 outputs_def:
   - handle: filePath
-    description: "Output file path"
+    description: "%output-file-path8%"
     json_schema:
       type: string
 
   - handle: success
-    description: "Operation success status"
+    description: "%operation-success-status3%"
     json_schema:
       type: boolean
 
   - handle: metadata
-    description: "Chart metadata"
+    description: "%chart-metadata4%"
     json_schema:
       type: object
 
@@ -151,7 +151,6 @@ executor:
     entry: __init__.py
     spawn: false
 
-title: "Combination Chart"
+title: "%combination-chart%"
 icon: ":carbon:chart-combo:"
-description: "Create combination chart with multiple chart types (bar, line,
-  area) and dual Y-axis support"
+description: "%create-combination-chart-with-multiple-chart-types-bar-line-area%"

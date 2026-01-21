@@ -1,81 +1,82 @@
 inputs_def:
   - handle: data
+    description: "%table-data-for-area-chart%"
     json_schema:
       type: array
       items:
         type: object
-    description: "Table data for area chart"
     nullable: false
 
   - handle: x
+    description: "%x-axis-field-usually-time-or-category%"
     json_schema:
       type: string
-    description: "X-axis field (usually time or category)"
     nullable: false
 
   - handle: y
+    description: "%y-axis-field-s-can-specify-multiple-series%"
     json_schema:
       type: array
       items:
         type: string
-    description: "Y-axis field(s) - can specify multiple series"
     nullable: false
 
   - group: Chart Style
     collapsed: true
 
   - handle: title
+    description: "%chart-title%"
     json_schema:
       type: string
-    description: "Chart title"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: stacked
+    description: "%create-stacked-area-chart%"
     json_schema:
       type: boolean
-    description: "Create stacked area chart"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: normalized
+    description: "%normalize-to-100-percent-stacked%"
     json_schema:
       type: boolean
-    description: "Normalize to 100% (percent stacked)"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: smooth
+    description: "%smooth-curve-lines%"
     json_schema:
       type: boolean
-    description: "Smooth curve lines"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: opacity
+    description: "%fill-opacity-0-1%"
     json_schema:
       type: number
       minimum: 0
       maximum: 1
-    description: "Fill opacity (0-1)"
-    nullable: true
     value: null
+    nullable: true
 
   - group: Output Options
     collapsed: true
 
   - handle: outputFormat
+    description: "%output-format%"
     json_schema:
       type: string
       enum:
-        - "png"
-        - "svg"
-        - "html"
-    description: "Output format"
-    nullable: true
+        - png
+        - svg
+        - html
     value: null
+    nullable: true
 
   - handle: outputPath
+    description: "%output-file-path%"
     json_schema:
       type: string
       ui:widget: save
@@ -90,49 +91,48 @@ inputs_def:
           - name: HTML
             extensions:
               - html
-    description: "Output file path"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: theme
+    description: "%chart-theme%"
     json_schema:
       type: string
       enum:
-        - "plotly"
-        - "plotly_white"
-        - "plotly_dark"
-        - "seaborn"
-    description: "Chart theme"
-    nullable: true
+        - plotly
+        - plotly_white
+        - plotly_dark
+        - seaborn
     value: null
+    nullable: true
 
   - handle: width
+    description: "%chart-width-in-pixels%"
     json_schema:
       type: number
-    description: "Chart width in pixels"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: height
+    description: "%chart-height-in-pixels%"
     json_schema:
       type: number
-    description: "Chart height in pixels"
-    nullable: true
     value: null
+    nullable: true
 
 outputs_def:
   - handle: filePath
-    description: "Output file path"
+    description: "%output-file-path2%"
     json_schema:
       type: string
 
   - handle: success
-    description: "Operation success status"
+    description: "%operation-success-status%"
     json_schema:
       type: boolean
 
   - handle: metadata
-    description: "Chart metadata"
+    description: "%chart-metadata%"
     json_schema:
       type: object
 
@@ -142,6 +142,6 @@ executor:
     entry: __init__.py
     spawn: false
 
-title: "Area Chart"
+title: "%area-chart%"
 icon: ":carbon:chart-area:"
-description: "Create area chart to visualize cumulative trends and proportions over time"
+description: "%create-area-chart-to-visualize-cumulative-trends-and-proportions%"

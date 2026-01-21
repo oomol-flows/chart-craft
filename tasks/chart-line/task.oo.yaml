@@ -1,142 +1,142 @@
 inputs_def:
   - handle: data
+    description: "%table-data-array2%"
     json_schema:
       type: array
       items:
         type: object
-    description: "Table data array"
     nullable: false
 
   - handle: x
+    description: "%x-axis-field-typically-time%"
     json_schema:
       type: string
-    description: "X-axis field (typically time)"
     nullable: false
 
   - handle: y
+    description: "%y-axis-field-value-field%"
     json_schema:
       type: string
-    description: "Y-axis field (value field)"
     nullable: false
 
   - group: Chart Style
     collapsed: true
 
   - handle: smooth
+    description: "%whether-to-smooth-the-curve%"
     json_schema:
       type: boolean
-    description: "Whether to smooth the curve"
-    value: null
+    value:
     nullable: true
 
   - handle: showPoints
+    description: "%whether-to-show-data-points%"
     json_schema:
       type: boolean
-    description: "Whether to show data points"
-    value: null
+    value:
     nullable: true
 
   - handle: fillArea
+    description: "%fill-area-under-the-curve-area-chart%"
     json_schema:
       type: boolean
-    description: "Fill area under the curve (area chart)"
-    value: null
+    value:
     nullable: true
 
   - handle: showTrend
+    description: "%show-trend-line%"
     json_schema:
       type: boolean
-    description: "Show trend line"
-    value: null
+    value:
     nullable: true
 
   - handle: lineWidth
+    description: "%line-width-in-pixels%"
     json_schema:
       type: number
-    description: "Line width in pixels"
-    value: null
+    value:
     nullable: true
 
   - handle: title
+    description: "%chart-title9%"
     json_schema:
       type: string
-    description: "Chart title"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: xAxisLabel
+    description: "%x-axis-label3%"
     json_schema:
       type: string
-    description: "X-axis label"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: yAxisLabel
+    description: "%y-axis-label3%"
     json_schema:
       type: string
-    description: "Y-axis label"
-    nullable: true
     value: null
+    nullable: true
 
   - group: Output Options
     collapsed: true
 
   - handle: outputFormat
+    description: "%output-format8%"
     json_schema:
       type: string
       enum:
-        - "png"
-        - "svg"
-        - "html"
-    description: "Output format"
-    value: null
+        - png
+        - svg
+        - html
+    value:
     nullable: true
 
   - handle: outputPath
+    description: "%output-file-path16%"
     json_schema:
       type: string
-    description: "Output file path"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: theme
+    description: "%chart-theme9%"
     json_schema:
       type: string
       enum:
-        - "default"
-        - "dark"
-        - "light"
-    description: "Chart theme"
-    value: null
+        - default
+        - dark
+        - light
+    value:
     nullable: true
 
   - handle: width
+    description: "%chart-width-in-pixels9%"
     json_schema:
       type: number
-    description: "Chart width in pixels"
-    value: null
+    value:
     nullable: true
 
   - handle: height
+    description: "%chart-height-in-pixels9%"
     json_schema:
       type: number
-    description: "Chart height in pixels"
-    value: null
+    value:
     nullable: true
 
 outputs_def:
   - handle: filePath
-    description: "Output file path"
+    description: "%output-file-path17%"
     json_schema:
       type: string
 
   - handle: success
-    description: "Whether generation was successful"
+    description: "%whether-generation-was-successful3%"
     json_schema:
       type: boolean
 
   - handle: metadata
-    description: "Chart metadata"
+    description: "%chart-metadata9%"
     json_schema:
       type: object
 
@@ -146,7 +146,6 @@ executor:
     entry: __init__.py
     spawn: false
 
-title: "Line Chart"
+title: "%line-chart%"
 icon: ":carbon:chart-line:"
-description: "Create line charts to display trends and changes over time, with
-  support for smooth curves and area fill"
+description: "%create-line-charts-to-display-trends-and-changes-over-time-with%"

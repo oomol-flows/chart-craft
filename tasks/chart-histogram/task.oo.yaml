@@ -1,71 +1,72 @@
 inputs_def:
   - handle: data
+    description: "%table-data-for-histogram%"
     json_schema:
       type: array
       items:
         type: object
-    description: "Table data for histogram"
     nullable: false
 
   - handle: value
+    description: "%numeric-value-field-for-distribution%"
     json_schema:
       type: string
-    description: "Numeric value field for distribution"
     nullable: false
 
   - group: Chart Options
     collapsed: true
 
   - handle: title
+    description: "%chart-title8%"
     json_schema:
       type: string
-    description: "Chart title"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: bins
+    description: "%number-of-bins-0-for-auto%"
     json_schema:
       type: number
-    description: "Number of bins (0 for auto)"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: cumulative
+    description: "%create-cumulative-histogram%"
     json_schema:
       type: boolean
-    description: "Create cumulative histogram"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: normalized
+    description: "%normalize-histogram-show-probability-density%"
     json_schema:
       type: boolean
-    description: "Normalize histogram (show probability density)"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: showKDE
+    description: "%show-kernel-density-estimation-curve%"
     json_schema:
       type: boolean
-    description: "Show kernel density estimation curve"
-    nullable: true
     value: null
+    nullable: true
 
   - group: Output Options
     collapsed: true
 
   - handle: outputFormat
+    description: "%output-format7%"
     json_schema:
       type: string
       enum:
-        - "png"
-        - "svg"
-        - "html"
-    description: "Output format"
-    nullable: true
+        - png
+        - svg
+        - html
     value: null
+    nullable: true
 
   - handle: outputPath
+    description: "%output-file-path14%"
     json_schema:
       type: string
       ui:widget: save
@@ -80,49 +81,48 @@ inputs_def:
           - name: HTML
             extensions:
               - html
-    description: "Output file path"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: theme
+    description: "%chart-theme8%"
     json_schema:
       type: string
       enum:
-        - "plotly"
-        - "plotly_white"
-        - "plotly_dark"
-        - "seaborn"
-    description: "Chart theme"
-    nullable: true
+        - plotly
+        - plotly_white
+        - plotly_dark
+        - seaborn
     value: null
+    nullable: true
 
   - handle: width
+    description: "%chart-width-in-pixels8%"
     json_schema:
       type: number
-    description: "Chart width in pixels"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: height
+    description: "%chart-height-in-pixels8%"
     json_schema:
       type: number
-    description: "Chart height in pixels"
-    nullable: true
     value: null
+    nullable: true
 
 outputs_def:
   - handle: filePath
-    description: "Output file path"
+    description: "%output-file-path15%"
     json_schema:
       type: string
 
   - handle: success
-    description: "Operation success status"
+    description: "%operation-success-status5%"
     json_schema:
       type: boolean
 
   - handle: metadata
-    description: "Chart metadata"
+    description: "%chart-metadata8%"
     json_schema:
       type: object
 
@@ -132,6 +132,6 @@ executor:
     entry: __init__.py
     spawn: false
 
-title: "Histogram Chart"
+title: "%histogram-chart%"
 icon: ":carbon:chart-histogram:"
-description: "Create histogram to visualize data frequency distribution"
+description: "%create-histogram-to-visualize-data-frequency-distribution%"

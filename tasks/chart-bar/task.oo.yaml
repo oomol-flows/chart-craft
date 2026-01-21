@@ -1,6 +1,6 @@
 inputs_def:
   - handle: data
-    description: Table data array
+    description: "%table-data-array%"
     json_schema:
       type: array
       items:
@@ -8,13 +8,13 @@ inputs_def:
     nullable: false
 
   - handle: category
-    description: Category field for X-axis
+    description: "%category-field-for-x-axis%"
     json_schema:
       type: string
     nullable: false
 
   - handle: value
-    description: Value field for Y-axis (supports single field)
+    description: "%value-field-for-y-axis-supports-single-field%"
     json_schema:
       type: string
     nullable: false
@@ -23,140 +23,140 @@ inputs_def:
     collapsed: true
 
   - handle: orientation
-    description: Bar orientation
+    description: "%bar-orientation%"
     json_schema:
       type: string
       enum:
         - vertical
         - horizontal
-    value: null
+    value:
     nullable: true
 
   - handle: stacked
-    description: Whether to stack bars (for multiple series)
+    description: "%whether-to-stack-bars-for-multiple-series%"
     json_schema:
       type: boolean
-    value: null
+    value:
     nullable: true
 
   - handle: sortBy
-    description: Sort criteria
+    description: "%sort-criteria%"
     json_schema:
       type: string
       enum:
         - value
         - category
         - none
-    value: null
+    value:
     nullable: true
 
   - handle: sortOrder
-    description: Sort order
+    description: "%sort-order%"
     json_schema:
       type: string
       enum:
         - asc
         - desc
-    value: null
+    value:
     nullable: true
 
   - handle: topN
-    description: Show only top N items
+    description: "%show-only-top-n-items%"
     json_schema:
       type: number
-    value: null
+    value:
     nullable: true
 
   - group: Chart Options
     collapsed: true
 
   - handle: showValues
-    description: Show value labels on bars
+    description: "%show-value-labels-on-bars%"
     json_schema:
       type: boolean
-    value: null
+    value:
     nullable: true
 
   - handle: title
-    description: Chart title
+    description: "%chart-title2%"
     json_schema:
       type: string
-    value: null
+    value:
     nullable: true
 
   - handle: xAxisLabel
-    description: X-axis label
+    description: "%x-axis-label%"
     json_schema:
       type: string
-    value: null
+    value:
     nullable: true
 
   - handle: yAxisLabel
-    description: Y-axis label
+    description: "%y-axis-label%"
     json_schema:
       type: string
-    value: null
+    value:
     nullable: true
 
   - group: Output Options
     collapsed: true
 
   - handle: outputFormat
-    description: Output format
+    description: "%output-format2%"
     json_schema:
       type: string
       enum:
         - png
         - svg
         - html
-    value: null
+    value:
     nullable: true
 
   - handle: outputPath
-    description: Output file path
+    description: "%output-file-path3%"
     json_schema:
       type: string
-    value: null
+    value:
     nullable: true
 
   - handle: theme
-    description: Chart theme
+    description: "%chart-theme2%"
     json_schema:
       type: string
       enum:
         - default
         - dark
         - light
-    value: null
+    value:
     nullable: true
 
   - handle: width
-    description: Chart width in pixels
+    description: "%chart-width-in-pixels2%"
     json_schema:
       type: number
-    value: null
+    value:
     nullable: true
 
   - handle: height
-    description: Chart height in pixels
+    description: "%chart-height-in-pixels2%"
     json_schema:
       type: number
-    value: null
+    value:
     nullable: true
 
 outputs_def:
   - handle: filePath
-    description: "Output file path"
+    description: "%output-file-path4%"
     json_schema:
       type: string
 
   - handle: success
-    description: "Whether generation was successful"
+    description: "%whether-generation-was-successful%"
     json_schema:
       type: boolean
 
   - handle: metadata
-    description: "Chart metadata"
+    description: "%chart-metadata2%"
     json_schema:
       type: object
 
@@ -166,7 +166,6 @@ executor:
     entry: __init__.py
     spawn: false
 
-title: "Bar Chart"
+title: "%bar-chart%"
 icon: ":carbon:chart-bar:"
-description: "Create bar or column charts for categorical data comparison, with
-  support for grouping, stacking, and sorting"
+description: "%create-bar-or-column-charts-for-categorical-data-comparison-with%"

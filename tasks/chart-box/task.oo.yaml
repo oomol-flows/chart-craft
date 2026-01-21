@@ -1,74 +1,75 @@
 inputs_def:
   - handle: data
+    description: "%table-data-for-box-plot%"
     json_schema:
       type: array
       items:
         type: object
-    description: "Table data for box plot"
     nullable: false
 
   - handle: category
+    description: "%category-field-for-grouping-optional-leave-empty-for-single-box%"
     json_schema:
       type: string
-    description: "Category field for grouping (optional, leave empty for single box)"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: value
+    description: "%numeric-value-field%"
     json_schema:
       type: string
-    description: "Numeric value field"
     nullable: false
 
   - group: Chart Options
     collapsed: true
 
   - handle: title
+    description: "%chart-title3%"
     json_schema:
       type: string
-    description: "Chart title"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: orientation
+    description: "%box-plot-orientation%"
     json_schema:
       type: string
       enum:
-        - "vertical"
-        - "horizontal"
-    description: "Box plot orientation"
-    nullable: true
+        - vertical
+        - horizontal
     value: null
+    nullable: true
 
   - handle: showOutliers
+    description: "%show-outlier-points%"
     json_schema:
       type: boolean
-    description: "Show outlier points"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: showMean
+    description: "%show-mean-marker%"
     json_schema:
       type: boolean
-    description: "Show mean marker"
-    nullable: true
     value: null
+    nullable: true
 
   - group: Output Options
     collapsed: true
 
   - handle: outputFormat
+    description: "%output-format3%"
     json_schema:
       type: string
       enum:
-        - "png"
-        - "svg"
-        - "html"
-    description: "Output format"
-    nullable: true
+        - png
+        - svg
+        - html
     value: null
+    nullable: true
 
   - handle: outputPath
+    description: "%output-file-path5%"
     json_schema:
       type: string
       ui:widget: save
@@ -83,49 +84,48 @@ inputs_def:
           - name: HTML
             extensions:
               - html
-    description: "Output file path"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: theme
+    description: "%chart-theme3%"
     json_schema:
       type: string
       enum:
-        - "plotly"
-        - "plotly_white"
-        - "plotly_dark"
-        - "seaborn"
-    description: "Chart theme"
-    nullable: true
+        - plotly
+        - plotly_white
+        - plotly_dark
+        - seaborn
     value: null
+    nullable: true
 
   - handle: width
+    description: "%chart-width-in-pixels3%"
     json_schema:
       type: number
-    description: "Chart width in pixels"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: height
+    description: "%chart-height-in-pixels3%"
     json_schema:
       type: number
-    description: "Chart height in pixels"
-    nullable: true
     value: null
+    nullable: true
 
 outputs_def:
   - handle: filePath
-    description: "Output file path"
+    description: "%output-file-path6%"
     json_schema:
       type: string
 
   - handle: success
-    description: "Operation success status"
+    description: "%operation-success-status2%"
     json_schema:
       type: boolean
 
   - handle: metadata
-    description: "Chart metadata"
+    description: "%chart-metadata3%"
     json_schema:
       type: object
 
@@ -135,6 +135,6 @@ executor:
     entry: __init__.py
     spawn: false
 
-title: "Box Plot"
+title: "%box-plot%"
 icon: ":carbon:box-plot:"
-description: "Create box plot to visualize data distribution, quartiles, and outliers"
+description: "%create-box-plot-to-visualize-data-distribution-quartiles-and-out%"

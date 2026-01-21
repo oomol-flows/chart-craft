@@ -1,10 +1,10 @@
-title: "Chart Blocks Demo"
-description: "Demonstration of all chart blocks with sample data"
+title: "%chart-blocks-demo%"
+description: "%demonstration-of-all-chart-blocks-with-sample-data%"
 
 nodes:
   # Node 1: Generate sample sales data using scriptlet
   - node_id: +python#1
-    title: "Generate Sales Data"
+    title: "%generate-sales-data%"
     icon: ":logos:python:"
     task:
       inputs_def:
@@ -53,7 +53,7 @@ nodes:
 
   # Node 3: Generate time series data
   - node_id: +python#2
-    title: "Generate Time Series Data"
+    title: "%generate-time-series-data%"
     icon: ":logos:python:"
     task:
       inputs_def:
@@ -101,7 +101,7 @@ nodes:
 
   # Node 5: Generate market share data
   - node_id: +python#3
-    title: "Generate Market Share Data"
+    title: "%generate-market-share-data%"
     icon: ":logos:python:"
     task:
       inputs_def:
@@ -147,7 +147,7 @@ nodes:
 
   # Node 7: Generate correlation data
   - node_id: +python#4
-    title: "Generate Correlation Data"
+    title: "%generate-correlation-data%"
     icon: ":logos:python:"
     task:
       inputs_def:

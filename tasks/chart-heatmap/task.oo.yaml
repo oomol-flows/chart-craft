@@ -1,87 +1,88 @@
 inputs_def:
   - handle: data
+    description: "%table-data-or-matrix-data%"
     json_schema:
       type: array
       items:
         type: object
-    description: "Table data or matrix data"
     nullable: false
 
   - handle: xAxis
+    description: "%x-axis-field-name2%"
     json_schema:
       type: string
-    description: "X-axis field name"
     nullable: false
 
   - handle: yAxis
+    description: "%y-axis-field-name%"
     json_schema:
       type: string
-    description: "Y-axis field name"
     nullable: false
 
   - handle: value
+    description: "%value-field-name-for-heatmap-intensity%"
     json_schema:
       type: string
-    description: "Value field name for heatmap intensity"
     nullable: false
 
   - group: Chart Options
     collapsed: true
 
   - handle: title
+    description: "%chart-title7%"
     json_schema:
       type: string
-    description: "Chart title"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: colorScale
+    description: "%color-scale-type%"
     json_schema:
       type: string
       enum:
-        - "sequential"
-        - "diverging"
-        - "categorical"
-    description: "Color scale type"
-    nullable: true
+        - sequential
+        - diverging
+        - categorical
     value: null
+    nullable: true
 
   - handle: colorScheme
+    description: "%color-scheme-for-heatmap%"
     json_schema:
       type: string
       enum:
-        - "Blues"
-        - "Reds"
-        - "Greens"
-        - "Viridis"
-        - "RdBu"
-        - "RdYlGn"
-    description: "Color scheme for heatmap"
-    nullable: true
+        - Blues
+        - Reds
+        - Greens
+        - Viridis
+        - RdBu
+        - RdYlGn
     value: null
+    nullable: true
 
   - handle: showValues
+    description: "%show-values-in-cells%"
     json_schema:
       type: boolean
-    description: "Show values in cells"
-    nullable: true
     value: null
+    nullable: true
 
   - group: Output Options
     collapsed: true
 
   - handle: outputFormat
+    description: "%output-format6%"
     json_schema:
       type: string
       enum:
-        - "png"
-        - "svg"
-        - "html"
-    description: "Output format"
-    nullable: true
+        - png
+        - svg
+        - html
     value: null
+    nullable: true
 
   - handle: outputPath
+    description: "%output-file-path12%"
     json_schema:
       type: string
       ui:widget: save
@@ -96,49 +97,48 @@ inputs_def:
           - name: HTML
             extensions:
               - html
-    description: "Output file path"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: theme
+    description: "%chart-theme7%"
     json_schema:
       type: string
       enum:
-        - "plotly"
-        - "plotly_white"
-        - "plotly_dark"
-        - "seaborn"
-    description: "Chart theme"
-    nullable: true
+        - plotly
+        - plotly_white
+        - plotly_dark
+        - seaborn
     value: null
+    nullable: true
 
   - handle: width
+    description: "%chart-width-in-pixels7%"
     json_schema:
       type: number
-    description: "Chart width in pixels"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: height
+    description: "%chart-height-in-pixels7%"
     json_schema:
       type: number
-    description: "Chart height in pixels"
-    nullable: true
     value: null
+    nullable: true
 
 outputs_def:
   - handle: filePath
-    description: "Output file path"
+    description: "%output-file-path13%"
     json_schema:
       type: string
 
   - handle: success
-    description: "Operation success status"
+    description: "%operation-success-status4%"
     json_schema:
       type: boolean
 
   - handle: metadata
-    description: "Chart metadata"
+    description: "%chart-metadata7%"
     json_schema:
       type: object
 
@@ -148,6 +148,6 @@ executor:
     entry: __init__.py
     spawn: false
 
-title: "Heatmap Chart"
+title: "%heatmap-chart%"
 icon: ":carbon:heat-map-03:"
-description: "Create heatmap to visualize matrix data, correlations, or time-based patterns"
+description: "%create-heatmap-to-visualize-matrix-data-correlations-or-time-bas%"
