@@ -1,0 +1,127 @@
+inputs_def:
+  - handle: data
+    json_schema:
+      type: array
+      items:
+        type: object
+    description: "Table data array"
+    nullable: false
+
+  - handle: source
+    json_schema:
+      type: string
+    description: "Source node field name"
+    nullable: false
+
+  - handle: target
+    json_schema:
+      type: string
+    description: "Target node field name"
+    nullable: false
+
+  - handle: value
+    json_schema:
+      type: string
+    description: "Flow value field name"
+    nullable: false
+
+  - handle: color_field
+    json_schema:
+      type: string
+    description: "Field name for link color mapping"
+    nullable: true
+    value: null
+
+  - handle: title
+    json_schema:
+      type: string
+    description: "Chart title"
+    nullable: true
+    value: null
+
+  - handle: output_format
+    json_schema:
+      type: string
+      enum: ["png", "svg", "html"]
+    description: "Output format (png, svg, html)"
+    nullable: true
+    value: "html"
+
+  - handle: output_path
+    json_schema:
+      type: string
+    description: "Output file path"
+    nullable: true
+    value: null
+
+  - handle: theme
+    json_schema:
+      type: string
+      enum: ["plotly", "plotly_white", "plotly_dark", "seaborn"]
+    description: "Chart theme"
+    nullable: true
+    value: "plotly_white"
+
+  - handle: width
+    json_schema:
+      type: number
+    description: "Chart width in pixels"
+    nullable: true
+    value: 1000
+
+  - handle: height
+    json_schema:
+      type: number
+    description: "Chart height in pixels"
+    nullable: true
+    value: 600
+
+  - handle: node_thickness
+    json_schema:
+      type: number
+    description: "Node thickness in pixels"
+    nullable: true
+    value: 20
+
+  - handle: node_pad
+    json_schema:
+      type: number
+    description: "Padding between nodes in pixels"
+    nullable: true
+    value: 15
+
+outputs_def:
+  - handle: file_path
+    json_schema:
+      type: string
+    description: "Output file path"
+
+  - handle: base64
+    json_schema:
+      type: string
+    description: "Base64 encoded chart (for image formats)"
+
+  - handle: html
+    json_schema:
+      type: string
+    description: "HTML content (for HTML format)"
+
+  - handle: success
+    json_schema:
+      type: boolean
+    description: "Whether the chart was generated successfully"
+
+  - handle: metadata
+    json_schema:
+      type: object
+    description: "Chart metadata"
+
+executor:
+  name: python
+  options:
+    entry: __init__.py
+    spawn: false
+
+title: "Sankey Diagram"
+icon: ":carbon:flow:"
+description: "Create Sankey diagram to visualize flow relationships and quantities"

@@ -1,0 +1,231 @@
+title: "Chart Blocks Demo"
+description: "Demonstration of all chart blocks with sample data"
+
+nodes:
+  # Node 1: Generate sample sales data using scriptlet
+  - node_id: +python#1
+    title: "Generate Sales Data"
+    icon: ":logos:python:"
+    task:
+      inputs_def: []
+      outputs_def:
+        - handle: sales_data
+          json_schema:
+            type: array
+            items:
+              type: object
+      executor:
+        name: python
+        options:
+          entry: scriptlets/+generate-data#1.py
+    inputs_from: []
+
+  # Node 2: Bar chart - Sales by region
+  - node_id: bar#1
+    task: self::chart-bar
+    inputs_from:
+      - handle: data
+        from_node:
+          - node_id: +python#1
+            output_handle: sales_data
+      - handle: category
+        value: "region"
+      - handle: value
+        value: "sales"
+      - handle: title
+        value: "Sales by Region"
+      - handle: sortBy
+        value: "value"
+      - handle: sortOrder
+        value: "desc"
+      - handle: outputFormat
+        value: "html"
+      - handle: outputPath
+        value: null
+      - handle: orientation
+        value: "vertical"
+      - handle: stacked
+        value: false
+      - handle: topN
+        value: null
+      - handle: showValues
+        value: true
+      - handle: xAxisLabel
+        value: null
+      - handle: yAxisLabel
+        value: null
+      - handle: theme
+        value: "default"
+      - handle: width
+        value: 800
+      - handle: height
+        value: 600
+
+  # Node 3: Generate time series data
+  - node_id: +python#2
+    title: "Generate Time Series Data"
+    icon: ":logos:python:"
+    task:
+      inputs_def: []
+      outputs_def:
+        - handle: time_series_data
+          json_schema:
+            type: array
+            items:
+              type: object
+      executor:
+        name: python
+        options:
+          entry: scriptlets/+generate-data#2.py
+    inputs_from: []
+
+  # Node 4: Line chart - Revenue trend
+  - node_id: line#1
+    task: self::chart-line
+    inputs_from:
+      - handle: data
+        from_node:
+          - node_id: +python#2
+            output_handle: time_series_data
+      - handle: x
+        value: "month"
+      - handle: y
+        value: "revenue"
+      - handle: title
+        value: "Monthly Revenue Trend"
+      - handle: smooth
+        value: true
+      - handle: showPoints
+        value: true
+      - handle: fillArea
+        value: false
+      - handle: showTrend
+        value: true
+      - handle: lineWidth
+        value: 2
+      - handle: outputFormat
+        value: "html"
+      - handle: outputPath
+        value: null
+      - handle: xAxisLabel
+        value: null
+      - handle: yAxisLabel
+        value: null
+      - handle: theme
+        value: "default"
+      - handle: width
+        value: 800
+      - handle: height
+        value: 600
+
+  # Node 5: Generate market share data
+  - node_id: +python#3
+    title: "Generate Market Share Data"
+    icon: ":logos:python:"
+    task:
+      inputs_def: []
+      outputs_def:
+        - handle: market_data
+          json_schema:
+            type: array
+            items:
+              type: object
+      executor:
+        name: python
+        options:
+          entry: scriptlets/+generate-data#3.py
+    inputs_from: []
+
+  # Node 6: Pie chart - Market share
+  - node_id: pie#1
+    task: self::chart-pie
+    inputs_from:
+      - handle: data
+        from_node:
+          - node_id: +python#3
+            output_handle: market_data
+      - handle: category
+        value: "product"
+      - handle: value
+        value: "share"
+      - handle: title
+        value: "Market Share by Product"
+      - handle: chartType
+        value: "donut"
+      - handle: innerRadius
+        value: 0.5
+      - handle: showPercentage
+        value: true
+      - handle: showValues
+        value: false
+      - handle: minSlicePercent
+        value: 5
+      - handle: outputFormat
+        value: "html"
+      - handle: outputPath
+        value: null
+      - handle: theme
+        value: "default"
+      - handle: width
+        value: 800
+      - handle: height
+        value: 600
+
+  # Node 7: Generate correlation data
+  - node_id: +python#4
+    title: "Generate Correlation Data"
+    icon: ":logos:python:"
+    task:
+      inputs_def: []
+      outputs_def:
+        - handle: correlation_data
+          json_schema:
+            type: array
+            items:
+              type: object
+      executor:
+        name: python
+        options:
+          entry: scriptlets/+generate-data#4.py
+    inputs_from: []
+
+  # Node 8: Scatter chart - Age vs Income
+  - node_id: scatter#1
+    task: self::chart-scatter
+    inputs_from:
+      - handle: data
+        from_node:
+          - node_id: +python#4
+            output_handle: correlation_data
+      - handle: x
+        value: "age"
+      - handle: y
+        value: "income"
+      - handle: title
+        value: "Age vs Income Correlation"
+      - handle: showTrendLine
+        value: true
+      - handle: showCorrelation
+        value: true
+      - handle: pointSize
+        value: 8
+      - handle: pointOpacity
+        value: 0.7
+      - handle: size
+        value: null
+      - handle: color
+        value: null
+      - handle: outputFormat
+        value: "html"
+      - handle: outputPath
+        value: null
+      - handle: xAxisLabel
+        value: "Age"
+      - handle: yAxisLabel
+        value: "Income ($)"
+      - handle: theme
+        value: "default"
+      - handle: width
+        value: 800
+      - handle: height
+        value: 600

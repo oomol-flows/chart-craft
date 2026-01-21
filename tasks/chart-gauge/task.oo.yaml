@@ -1,0 +1,138 @@
+inputs_def:
+  - handle: value
+    json_schema:
+      type: number
+    description: "Current value to display"
+    nullable: false
+
+  - handle: min_value
+    json_schema:
+      type: number
+    description: "Minimum value of the gauge"
+    nullable: true
+    value: 0
+
+  - handle: max_value
+    json_schema:
+      type: number
+    description: "Maximum value of the gauge"
+    nullable: true
+    value: 100
+
+  - handle: target_value
+    json_schema:
+      type: number
+    description: "Target value (optional, shown as threshold line)"
+    nullable: true
+    value: null
+
+  - handle: title
+    json_schema:
+      type: string
+    description: "Chart title"
+    nullable: true
+    value: null
+
+  - handle: unit
+    json_schema:
+      type: string
+    description: "Unit of measurement (e.g., '%', 'MB', 'km/h')"
+    nullable: true
+    value: null
+
+  - handle: gauge_type
+    json_schema:
+      type: string
+      enum: ["indicator", "angular", "bullet"]
+    description: "Gauge type (indicator=number+delta, angular=circular, bullet=horizontal bar)"
+    nullable: true
+    value: "angular"
+
+  - handle: color_ranges
+    json_schema:
+      type: array
+      items:
+        type: object
+        properties:
+          from:
+            type: number
+          to:
+            type: number
+          color:
+            type: string
+    description: "Color ranges for the gauge (e.g., green/yellow/red zones)"
+    nullable: true
+    value: null
+
+  - handle: output_format
+    json_schema:
+      type: string
+      enum: ["png", "svg", "html"]
+    description: "Output format (png, svg, html)"
+    nullable: true
+    value: "html"
+
+  - handle: output_path
+    json_schema:
+      type: string
+    description: "Output file path"
+    nullable: true
+    value: null
+
+  - handle: theme
+    json_schema:
+      type: string
+      enum: ["plotly", "plotly_white", "plotly_dark", "seaborn"]
+    description: "Chart theme"
+    nullable: true
+    value: "plotly_white"
+
+  - handle: width
+    json_schema:
+      type: number
+    description: "Chart width in pixels"
+    nullable: true
+    value: 600
+
+  - handle: height
+    json_schema:
+      type: number
+    description: "Chart height in pixels"
+    nullable: true
+    value: 400
+
+outputs_def:
+  - handle: file_path
+    json_schema:
+      type: string
+    description: "Output file path"
+
+  - handle: base64
+    json_schema:
+      type: string
+    description: "Base64 encoded chart (for image formats)"
+
+  - handle: html
+    json_schema:
+      type: string
+    description: "HTML content (for HTML format)"
+
+  - handle: success
+    json_schema:
+      type: boolean
+    description: "Whether the chart was generated successfully"
+
+  - handle: metadata
+    json_schema:
+      type: object
+    description: "Chart metadata"
+
+executor:
+  name: python
+  options:
+    entry: __init__.py
+    spawn: false
+
+title: "Gauge Chart"
+icon: ":carbon:dashboard:"
+description: "Create gauge chart to display single KPI or metric with visual indicator"

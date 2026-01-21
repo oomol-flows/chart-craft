@@ -1,0 +1,131 @@
+inputs_def:
+  - handle: data
+    json_schema:
+      type: array
+      items:
+        type: object
+    description: "Table data for area chart"
+    nullable: false
+
+  - handle: x
+    json_schema:
+      type: string
+    description: "X-axis field (usually time or category)"
+    nullable: false
+
+  - handle: y
+    json_schema:
+      type: array
+      items:
+        type: string
+    description: "Y-axis field(s) - can specify multiple series"
+    nullable: false
+
+  - handle: title
+    json_schema:
+      type: string
+    description: "Chart title"
+    nullable: true
+    value: null
+
+  - handle: stacked
+    json_schema:
+      type: boolean
+    description: "Create stacked area chart"
+    nullable: true
+    value: false
+
+  - handle: normalized
+    json_schema:
+      type: boolean
+    description: "Normalize to 100% (percent stacked)"
+    nullable: true
+    value: false
+
+  - handle: smooth
+    json_schema:
+      type: boolean
+    description: "Smooth curve lines"
+    nullable: true
+    value: false
+
+  - handle: opacity
+    json_schema:
+      type: number
+      minimum: 0
+      maximum: 1
+    description: "Fill opacity (0-1)"
+    nullable: true
+    value: 0.6
+
+  - handle: outputFormat
+    json_schema:
+      type: string
+      enum: ["png", "svg", "html"]
+    description: "Output format"
+    nullable: true
+    value: "html"
+
+  - handle: outputPath
+    json_schema:
+      type: string
+      ui:widget: save
+      ui:options:
+        filters:
+          - name: PNG
+            extensions: [png]
+          - name: SVG
+            extensions: [svg]
+          - name: HTML
+            extensions: [html]
+    description: "Output file path"
+    nullable: true
+    value: null
+
+  - handle: theme
+    json_schema:
+      type: string
+      enum: ["plotly", "plotly_white", "plotly_dark", "seaborn"]
+    description: "Chart theme"
+    nullable: true
+    value: "plotly_white"
+
+  - handle: width
+    json_schema:
+      type: number
+    description: "Chart width in pixels"
+    nullable: true
+    value: 800
+
+  - handle: height
+    json_schema:
+      type: number
+    description: "Chart height in pixels"
+    nullable: true
+    value: 600
+
+outputs_def:
+  - handle: filePath
+    description: "Output file path"
+    json_schema:
+      type: string
+
+  - handle: success
+    description: "Operation success status"
+    json_schema:
+      type: boolean
+
+  - handle: metadata
+    description: "Chart metadata"
+    json_schema:
+      type: object
+
+executor:
+  name: python
+  options:
+    entry: __init__.py
+    spawn: false
+
+title: "Area Chart"
+icon: ":carbon:chart-area:"
+description: "Create area chart to visualize cumulative trends and proportions over time"

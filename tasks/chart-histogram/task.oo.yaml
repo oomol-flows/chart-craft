@@ -1,0 +1,121 @@
+inputs_def:
+  - handle: data
+    json_schema:
+      type: array
+      items:
+        type: object
+    description: "Table data for histogram"
+    nullable: false
+
+  - handle: value
+    json_schema:
+      type: string
+    description: "Numeric value field for distribution"
+    nullable: false
+
+  - handle: title
+    json_schema:
+      type: string
+    description: "Chart title"
+    nullable: true
+    value: null
+
+  - handle: bins
+    json_schema:
+      type: number
+    description: "Number of bins (0 for auto)"
+    nullable: true
+    value: 0
+
+  - handle: cumulative
+    json_schema:
+      type: boolean
+    description: "Create cumulative histogram"
+    nullable: true
+    value: false
+
+  - handle: normalized
+    json_schema:
+      type: boolean
+    description: "Normalize histogram (show probability density)"
+    nullable: true
+    value: false
+
+  - handle: showKDE
+    json_schema:
+      type: boolean
+    description: "Show kernel density estimation curve"
+    nullable: true
+    value: false
+
+  - handle: outputFormat
+    json_schema:
+      type: string
+      enum: ["png", "svg", "html"]
+    description: "Output format"
+    nullable: true
+    value: "html"
+
+  - handle: outputPath
+    json_schema:
+      type: string
+      ui:widget: save
+      ui:options:
+        filters:
+          - name: PNG
+            extensions: [png]
+          - name: SVG
+            extensions: [svg]
+          - name: HTML
+            extensions: [html]
+    description: "Output file path"
+    nullable: true
+    value: null
+
+  - handle: theme
+    json_schema:
+      type: string
+      enum: ["plotly", "plotly_white", "plotly_dark", "seaborn"]
+    description: "Chart theme"
+    nullable: true
+    value: "plotly_white"
+
+  - handle: width
+    json_schema:
+      type: number
+    description: "Chart width in pixels"
+    nullable: true
+    value: 800
+
+  - handle: height
+    json_schema:
+      type: number
+    description: "Chart height in pixels"
+    nullable: true
+    value: 600
+
+outputs_def:
+  - handle: filePath
+    description: "Output file path"
+    json_schema:
+      type: string
+
+  - handle: success
+    description: "Operation success status"
+    json_schema:
+      type: boolean
+
+  - handle: metadata
+    description: "Chart metadata"
+    json_schema:
+      type: object
+
+executor:
+  name: python
+  options:
+    entry: __init__.py
+    spawn: false
+
+title: "Histogram Chart"
+icon: ":carbon:chart-histogram:"
+description: "Create histogram to visualize data frequency distribution"

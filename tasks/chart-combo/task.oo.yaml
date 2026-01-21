@@ -1,0 +1,135 @@
+inputs_def:
+  - handle: data
+    json_schema:
+      type: array
+      items:
+        type: object
+    description: "Table data for combination chart"
+    nullable: false
+
+  - handle: x
+    json_schema:
+      type: string
+    description: "X-axis field (usually time or category)"
+    nullable: false
+
+  - handle: series
+    json_schema:
+      type: array
+      items:
+        type: object
+        properties:
+          field:
+            type: string
+          chartType:
+            type: string
+            enum: ["bar", "line", "area"]
+          yAxis:
+            type: string
+            enum: ["left", "right"]
+          label:
+            type: string
+          color:
+            type: string
+    description: "Series configuration with chart types and axis assignments"
+    nullable: false
+
+  - handle: title
+    json_schema:
+      type: string
+    description: "Chart title"
+    nullable: true
+    value: null
+
+  - handle: dualAxis
+    json_schema:
+      type: boolean
+    description: "Enable dual Y-axis"
+    nullable: true
+    value: false
+
+  - handle: leftAxisLabel
+    json_schema:
+      type: string
+    description: "Left Y-axis label"
+    nullable: true
+    value: null
+
+  - handle: rightAxisLabel
+    json_schema:
+      type: string
+    description: "Right Y-axis label"
+    nullable: true
+    value: null
+
+  - handle: outputFormat
+    json_schema:
+      type: string
+      enum: ["png", "svg", "html"]
+    description: "Output format"
+    nullable: true
+    value: "html"
+
+  - handle: outputPath
+    json_schema:
+      type: string
+      ui:widget: save
+      ui:options:
+        filters:
+          - name: PNG
+            extensions: [png]
+          - name: SVG
+            extensions: [svg]
+          - name: HTML
+            extensions: [html]
+    description: "Output file path"
+    nullable: true
+    value: null
+
+  - handle: theme
+    json_schema:
+      type: string
+      enum: ["plotly", "plotly_white", "plotly_dark", "seaborn"]
+    description: "Chart theme"
+    nullable: true
+    value: "plotly_white"
+
+  - handle: width
+    json_schema:
+      type: number
+    description: "Chart width in pixels"
+    nullable: true
+    value: 800
+
+  - handle: height
+    json_schema:
+      type: number
+    description: "Chart height in pixels"
+    nullable: true
+    value: 600
+
+outputs_def:
+  - handle: filePath
+    description: "Output file path"
+    json_schema:
+      type: string
+
+  - handle: success
+    description: "Operation success status"
+    json_schema:
+      type: boolean
+
+  - handle: metadata
+    description: "Chart metadata"
+    json_schema:
+      type: object
+
+executor:
+  name: python
+  options:
+    entry: __init__.py
+    spawn: false
+
+title: "Combination Chart"
+icon: ":carbon:chart-combo:"
+description: "Create combination chart with multiple chart types (bar, line, area) and dual Y-axis support"

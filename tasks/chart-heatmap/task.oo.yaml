@@ -1,0 +1,147 @@
+inputs_def:
+  - handle: data
+    json_schema:
+      type: array
+      items:
+        type: object
+    description: "Table data or matrix data"
+    nullable: false
+
+  - handle: xAxis
+    json_schema:
+      type: string
+    description: "X-axis field name"
+    nullable: false
+
+  - handle: yAxis
+    json_schema:
+      type: string
+    description: "Y-axis field name"
+    nullable: false
+
+  - handle: value
+    json_schema:
+      type: string
+    description: "Value field name for heatmap intensity"
+    nullable: false
+
+  - handle: title
+    json_schema:
+      type: string
+    description: "Chart title"
+    nullable: true
+    value: null
+
+  - handle: colorScale
+    json_schema:
+      type: string
+      enum:
+        - "sequential"
+        - "diverging"
+        - "categorical"
+    description: "Color scale type"
+    nullable: true
+    value: "sequential"
+
+  - handle: colorScheme
+    json_schema:
+      type: string
+      enum:
+        - "Blues"
+        - "Reds"
+        - "Greens"
+        - "Viridis"
+        - "RdBu"
+        - "RdYlGn"
+    description: "Color scheme for heatmap"
+    nullable: true
+    value: "Blues"
+
+  - handle: showValues
+    json_schema:
+      type: boolean
+    description: "Show values in cells"
+    nullable: true
+    value: false
+
+  - handle: outputFormat
+    json_schema:
+      type: string
+      enum:
+        - "png"
+        - "svg"
+        - "html"
+    description: "Output format"
+    nullable: true
+    value: "html"
+
+  - handle: outputPath
+    json_schema:
+      type: string
+      ui:widget: save
+      ui:options:
+        filters:
+          - name: PNG
+            extensions:
+              - png
+          - name: SVG
+            extensions:
+              - svg
+          - name: HTML
+            extensions:
+              - html
+    description: "Output file path"
+    nullable: true
+    value: null
+
+  - handle: theme
+    json_schema:
+      type: string
+      enum:
+        - "plotly"
+        - "plotly_white"
+        - "plotly_dark"
+        - "seaborn"
+    description: "Chart theme"
+    nullable: true
+    value: "plotly_white"
+
+  - handle: width
+    json_schema:
+      type: number
+    description: "Chart width in pixels"
+    nullable: true
+    value: 800
+
+  - handle: height
+    json_schema:
+      type: number
+    description: "Chart height in pixels"
+    nullable: true
+    value: 600
+
+outputs_def:
+  - handle: filePath
+    description: "Output file path"
+    json_schema:
+      type: string
+
+  - handle: success
+    description: "Operation success status"
+    json_schema:
+      type: boolean
+
+  - handle: metadata
+    description: "Chart metadata"
+    json_schema:
+      type: object
+
+executor:
+  name: python
+  options:
+    entry: __init__.py
+    spawn: false
+
+title: "Heatmap Chart"
+icon: ":carbon:heat-map-03:"
+description: "Create heatmap to visualize matrix data, correlations, or time-based patterns"

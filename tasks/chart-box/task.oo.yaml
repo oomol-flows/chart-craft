@@ -1,0 +1,134 @@
+inputs_def:
+  - handle: data
+    json_schema:
+      type: array
+      items:
+        type: object
+    description: "Table data for box plot"
+    nullable: false
+
+  - handle: category
+    json_schema:
+      type: string
+    description: "Category field for grouping (optional, leave empty for single box)"
+    nullable: true
+    value: null
+
+  - handle: value
+    json_schema:
+      type: string
+    description: "Numeric value field"
+    nullable: false
+
+  - handle: title
+    json_schema:
+      type: string
+    description: "Chart title"
+    nullable: true
+    value: null
+
+  - handle: orientation
+    json_schema:
+      type: string
+      enum:
+        - "vertical"
+        - "horizontal"
+    description: "Box plot orientation"
+    nullable: true
+    value: "vertical"
+
+  - handle: showOutliers
+    json_schema:
+      type: boolean
+    description: "Show outlier points"
+    nullable: true
+    value: true
+
+  - handle: showMean
+    json_schema:
+      type: boolean
+    description: "Show mean marker"
+    nullable: true
+    value: false
+
+  - handle: outputFormat
+    json_schema:
+      type: string
+      enum:
+        - "png"
+        - "svg"
+        - "html"
+    description: "Output format"
+    nullable: true
+    value: "html"
+
+  - handle: outputPath
+    json_schema:
+      type: string
+      ui:widget: save
+      ui:options:
+        filters:
+          - name: PNG
+            extensions:
+              - png
+          - name: SVG
+            extensions:
+              - svg
+          - name: HTML
+            extensions:
+              - html
+    description: "Output file path"
+    nullable: true
+    value: null
+
+  - handle: theme
+    json_schema:
+      type: string
+      enum:
+        - "plotly"
+        - "plotly_white"
+        - "plotly_dark"
+        - "seaborn"
+    description: "Chart theme"
+    nullable: true
+    value: "plotly_white"
+
+  - handle: width
+    json_schema:
+      type: number
+    description: "Chart width in pixels"
+    nullable: true
+    value: 800
+
+  - handle: height
+    json_schema:
+      type: number
+    description: "Chart height in pixels"
+    nullable: true
+    value: 600
+
+outputs_def:
+  - handle: filePath
+    description: "Output file path"
+    json_schema:
+      type: string
+
+  - handle: success
+    description: "Operation success status"
+    json_schema:
+      type: boolean
+
+  - handle: metadata
+    description: "Chart metadata"
+    json_schema:
+      type: object
+
+executor:
+  name: python
+  options:
+    entry: __init__.py
+    spawn: false
+
+title: "Box Plot"
+icon: ":carbon:box-plot:"
+description: "Create box plot to visualize data distribution, quartiles, and outliers"

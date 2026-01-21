@@ -1,0 +1,126 @@
+inputs_def:
+  - handle: data
+    json_schema:
+      type: array
+      items:
+        type: object
+    description: "Table data array"
+    nullable: false
+
+  - handle: categories
+    json_schema:
+      type: array
+      items:
+        type: string
+    description: "Category/dimension names (will use data columns if not specified)"
+    nullable: true
+    value: null
+
+  - handle: values
+    json_schema:
+      type: array
+      items:
+        type: string
+    description: "Value field names for each series"
+    nullable: false
+
+  - handle: series_field
+    json_schema:
+      type: string
+    description: "Field name for series grouping (optional)"
+    nullable: true
+    value: null
+
+  - handle: title
+    json_schema:
+      type: string
+    description: "Chart title"
+    nullable: true
+    value: null
+
+  - handle: output_format
+    json_schema:
+      type: string
+      enum: ["png", "svg", "html"]
+    description: "Output format (png, svg, html)"
+    nullable: true
+    value: "html"
+
+  - handle: output_path
+    json_schema:
+      type: string
+    description: "Output file path"
+    nullable: true
+    value: null
+
+  - handle: theme
+    json_schema:
+      type: string
+      enum: ["plotly", "plotly_white", "plotly_dark", "seaborn"]
+    description: "Chart theme"
+    nullable: true
+    value: "plotly_white"
+
+  - handle: width
+    json_schema:
+      type: number
+    description: "Chart width in pixels"
+    nullable: true
+    value: 800
+
+  - handle: height
+    json_schema:
+      type: number
+    description: "Chart height in pixels"
+    nullable: true
+    value: 600
+
+  - handle: fill_area
+    json_schema:
+      type: boolean
+    description: "Fill the area under the radar line"
+    nullable: true
+    value: true
+
+  - handle: range_max
+    json_schema:
+      type: number
+    description: "Maximum value for the radar chart range (auto-calculated if not specified)"
+    nullable: true
+    value: null
+
+outputs_def:
+  - handle: file_path
+    json_schema:
+      type: string
+    description: "Output file path"
+
+  - handle: base64
+    json_schema:
+      type: string
+    description: "Base64 encoded chart (for image formats)"
+
+  - handle: html
+    json_schema:
+      type: string
+    description: "HTML content (for HTML format)"
+
+  - handle: success
+    json_schema:
+      type: boolean
+    description: "Whether the chart was generated successfully"
+
+  - handle: metadata
+    json_schema:
+      type: object
+    description: "Chart metadata"
+
+executor:
+  name: python
+  options:
+    entry: __init__.py
+    spawn: false
+
+title: "Radar Chart"
+icon: ":carbon:chart-radar:"
+description: "Create radar chart for multi-dimensional comparison"

@@ -1,0 +1,152 @@
+inputs_def:
+  - handle: data
+    json_schema:
+      type: array
+      items:
+        type: object
+    description: "Table data array (from table blocks)"
+    nullable: false
+
+  - handle: chartType
+    json_schema:
+      type: string
+      enum: ["auto", "bar", "line", "pie", "scatter", "heatmap", "box", "area"]
+    description: "Chart type to generate (auto for intelligent recommendation)"
+    value: "auto"
+    nullable: true
+
+  - handle: x
+    json_schema:
+      type: string
+    description: "X-axis field name"
+    nullable: true
+    value: null
+
+  - handle: y
+    json_schema:
+      type: string
+    description: "Y-axis field name (can be array for multiple series)"
+    nullable: true
+    value: null
+
+  - handle: series
+    json_schema:
+      type: string
+    description: "Series field for grouping"
+    nullable: true
+    value: null
+
+  - handle: title
+    json_schema:
+      type: string
+    description: "Chart title"
+    nullable: true
+    value: null
+
+  - handle: xAxisLabel
+    json_schema:
+      type: string
+    description: "X-axis label"
+    nullable: true
+    value: null
+
+  - handle: yAxisLabel
+    json_schema:
+      type: string
+    description: "Y-axis label"
+    nullable: true
+    value: null
+
+  - handle: outputFormat
+    json_schema:
+      type: string
+      enum: ["png", "svg", "html", "json"]
+    description: "Output format"
+    value: "html"
+    nullable: true
+
+  - handle: outputPath
+    json_schema:
+      type: string
+    description: "Output file path (auto-generated if not specified)"
+    nullable: true
+    value: null
+
+  - handle: width
+    json_schema:
+      type: number
+    description: "Chart width in pixels"
+    value: 800
+    nullable: true
+
+  - handle: height
+    json_schema:
+      type: number
+    description: "Chart height in pixels"
+    value: 600
+    nullable: true
+
+  - handle: theme
+    json_schema:
+      type: string
+      enum: ["default", "dark", "light", "colorful"]
+    description: "Chart theme"
+    value: "default"
+    nullable: true
+
+  - handle: interactive
+    json_schema:
+      type: boolean
+    description: "Whether to create interactive chart (HTML only)"
+    value: true
+    nullable: true
+
+  - handle: showLegend
+    json_schema:
+      type: boolean
+    description: "Show legend"
+    value: true
+    nullable: true
+
+  - handle: showGrid
+    json_schema:
+      type: boolean
+    description: "Show grid lines"
+    value: true
+    nullable: true
+
+outputs_def:
+  - handle: chartType
+    description: "Actual chart type used"
+    json_schema:
+      type: string
+
+  - handle: filePath
+    description: "Output file path"
+    json_schema:
+      type: string
+
+  - handle: success
+    description: "Whether generation was successful"
+    json_schema:
+      type: boolean
+
+  - handle: recommendation
+    description: "AI recommendation reason"
+    json_schema:
+      type: string
+
+  - handle: metadata
+    description: "Chart metadata"
+    json_schema:
+      type: object
+
+executor:
+  name: python
+  options:
+    entry: __init__.py
+    spawn: false
+
+title: "Chart Generator"
+icon: ":carbon:chart-custom:"
+description: "Intelligent chart generator that automatically recommends and creates the most suitable chart type based on data characteristics"

@@ -1,0 +1,139 @@
+inputs_def:
+  - handle: data
+    json_schema:
+      type: array
+      items:
+        type: object
+    description: "Table data array"
+    nullable: false
+
+  - handle: x
+    json_schema:
+      type: string
+    description: "X-axis field (typically time)"
+    nullable: false
+
+  - handle: y
+    json_schema:
+      type: string
+    description: "Y-axis field (value field)"
+    nullable: false
+
+  - handle: smooth
+    json_schema:
+      type: boolean
+    description: "Whether to smooth the curve"
+    value: false
+    nullable: true
+
+  - handle: showPoints
+    json_schema:
+      type: boolean
+    description: "Whether to show data points"
+    value: true
+    nullable: true
+
+  - handle: fillArea
+    json_schema:
+      type: boolean
+    description: "Fill area under the curve (area chart)"
+    value: false
+    nullable: true
+
+  - handle: showTrend
+    json_schema:
+      type: boolean
+    description: "Show trend line"
+    value: false
+    nullable: true
+
+  - handle: lineWidth
+    json_schema:
+      type: number
+    description: "Line width in pixels"
+    value: 2
+    nullable: true
+
+  - handle: title
+    json_schema:
+      type: string
+    description: "Chart title"
+    nullable: true
+    value: null
+
+  - handle: xAxisLabel
+    json_schema:
+      type: string
+    description: "X-axis label"
+    nullable: true
+    value: null
+
+  - handle: yAxisLabel
+    json_schema:
+      type: string
+    description: "Y-axis label"
+    nullable: true
+    value: null
+
+  - handle: outputFormat
+    json_schema:
+      type: string
+      enum: ["png", "svg", "html"]
+    description: "Output format"
+    value: "html"
+    nullable: true
+
+  - handle: outputPath
+    json_schema:
+      type: string
+    description: "Output file path"
+    nullable: true
+    value: null
+
+  - handle: theme
+    json_schema:
+      type: string
+      enum: ["default", "dark", "light"]
+    description: "Chart theme"
+    value: "default"
+    nullable: true
+
+  - handle: width
+    json_schema:
+      type: number
+    description: "Chart width in pixels"
+    value: 800
+    nullable: true
+
+  - handle: height
+    json_schema:
+      type: number
+    description: "Chart height in pixels"
+    value: 600
+    nullable: true
+
+outputs_def:
+  - handle: filePath
+    description: "Output file path"
+    json_schema:
+      type: string
+
+  - handle: success
+    description: "Whether generation was successful"
+    json_schema:
+      type: boolean
+
+  - handle: metadata
+    description: "Chart metadata"
+    json_schema:
+      type: object
+
+executor:
+  name: python
+  options:
+    entry: __init__.py
+    spawn: false
+
+title: "Line Chart"
+icon: ":carbon:chart-line:"
+description: "Create line charts to display trends and changes over time, with support for smooth curves and area fill"
