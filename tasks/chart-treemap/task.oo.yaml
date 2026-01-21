@@ -1,142 +1,142 @@
 inputs_def:
   - handle: data
+    description: "%table-data-array7%"
     json_schema:
       type: array
       items:
         type: object
-    description: "Table data array"
     nullable: false
 
   - handle: labels
+    description: "%label-field-name%"
     json_schema:
       type: string
-    description: "Label field name"
     nullable: false
 
   - handle: values
+    description: "%value-field-name-for-sizing%"
     json_schema:
       type: string
-    description: "Value field name (for sizing)"
     nullable: false
 
   - handle: parents
+    description: "%parent-field-name-for-hierarchy-use-empty-string-for-root%"
     json_schema:
       type: string
-    description: "Parent field name (for hierarchy, use empty string for root)"
-    nullable: true
     value: null
+    nullable: true
 
   - group: Chart Options
     collapsed: true
 
   - handle: color_field
+    description: "%field-name-for-color-mapping%"
     json_schema:
       type: string
-    description: "Field name for color mapping"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: title
+    description: "%chart-title14%"
     json_schema:
       type: string
-    description: "Chart title"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: color_scale
+    description: "%color-scale-for-treemap%"
     json_schema:
       type: string
       enum:
-        - "Viridis"
-        - "Cividis"
-        - "Blues"
-        - "Greens"
-        - "Reds"
-        - "RdYlGn"
-        - "RdYlBu"
-    description: "Color scale for treemap"
-    nullable: true
+        - Viridis
+        - Cividis
+        - Blues
+        - Greens
+        - Reds
+        - RdYlGn
+        - RdYlBu
     value: null
+    nullable: true
 
   - handle: show_values
+    description: "%show-values-on-the-treemap%"
     json_schema:
       type: boolean
-    description: "Show values on the treemap"
-    nullable: true
     value: null
+    nullable: true
 
   - group: Output Options
     collapsed: true
 
   - handle: output_format
+    description: "%output-format-png-svg-html4%"
     json_schema:
       type: string
       enum:
-        - "png"
-        - "svg"
-        - "html"
-    description: "Output format (png, svg, html)"
-    nullable: true
+        - png
+        - svg
+        - html
     value: null
+    nullable: true
 
   - handle: output_path
+    description: "%output-file-path26%"
     json_schema:
       type: string
-    description: "Output file path"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: theme
+    description: "%chart-theme14%"
     json_schema:
       type: string
       enum:
-        - "plotly"
-        - "plotly_white"
-        - "plotly_dark"
-        - "seaborn"
-    description: "Chart theme"
-    nullable: true
+        - plotly
+        - plotly_white
+        - plotly_dark
+        - seaborn
     value: null
+    nullable: true
 
   - handle: width
+    description: "%chart-width-in-pixels14%"
     json_schema:
       type: number
-    description: "Chart width in pixels"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: height
+    description: "%chart-height-in-pixels14%"
     json_schema:
       type: number
-    description: "Chart height in pixels"
-    nullable: true
     value: null
+    nullable: true
 
 outputs_def:
   - handle: file_path
+    description: "%output-file-path27%"
     json_schema:
       type: string
-    description: "Output file path"
 
   - handle: base64
+    description: "%base64-encoded-chart-for-image-formats4%"
     json_schema:
       type: string
-    description: "Base64 encoded chart (for image formats)"
 
   - handle: html
+    description: "%html-content-for-html-format4%"
     json_schema:
       type: string
-    description: "HTML content (for HTML format)"
 
   - handle: success
+    description: "%whether-the-chart-was-generated-successfully4%"
     json_schema:
       type: boolean
-    description: "Whether the chart was generated successfully"
 
   - handle: metadata
+    description: "%chart-metadata14%"
     json_schema:
       type: object
-    description: "Chart metadata"
 
 executor:
   name: python
@@ -144,6 +144,6 @@ executor:
     entry: __init__.py
     spawn: false
 
-title: "Treemap Chart"
+title: "%treemap-chart%"
 icon: ":carbon:tree-view:"
-description: "Create treemap chart to visualize hierarchical data with nested rectangles"
+description: "%create-treemap-chart-to-visualize-hierarchical-data-with-nested%"

@@ -1,133 +1,133 @@
 inputs_def:
   - handle: data
+    description: "%table-data-array5%"
     json_schema:
       type: array
       items:
         type: object
-    description: "Table data array"
     nullable: false
 
   - handle: source
+    description: "%source-node-field-name%"
     json_schema:
       type: string
-    description: "Source node field name"
     nullable: false
 
   - handle: target
+    description: "%target-node-field-name%"
     json_schema:
       type: string
-    description: "Target node field name"
     nullable: false
 
   - handle: value
+    description: "%flow-value-field-name%"
     json_schema:
       type: string
-    description: "Flow value field name"
     nullable: false
 
   - group: Chart Options
     collapsed: true
 
   - handle: color_field
+    description: "%field-name-for-link-color-mapping%"
     json_schema:
       type: string
-    description: "Field name for link color mapping"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: title
+    description: "%chart-title12%"
     json_schema:
       type: string
-    description: "Chart title"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: node_thickness
+    description: "%node-thickness-in-pixels%"
     json_schema:
       type: number
-    description: "Node thickness in pixels"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: node_pad
+    description: "%padding-between-nodes-in-pixels%"
     json_schema:
       type: number
-    description: "Padding between nodes in pixels"
-    nullable: true
     value: null
+    nullable: true
 
   - group: Output Options
     collapsed: true
 
   - handle: output_format
+    description: "%output-format-png-svg-html3%"
     json_schema:
       type: string
       enum:
-        - "png"
-        - "svg"
-        - "html"
-    description: "Output format (png, svg, html)"
-    nullable: true
+        - png
+        - svg
+        - html
     value: null
+    nullable: true
 
   - handle: output_path
+    description: "%output-file-path22%"
     json_schema:
       type: string
-    description: "Output file path"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: theme
+    description: "%chart-theme12%"
     json_schema:
       type: string
       enum:
-        - "plotly"
-        - "plotly_white"
-        - "plotly_dark"
-        - "seaborn"
-    description: "Chart theme"
-    nullable: true
+        - plotly
+        - plotly_white
+        - plotly_dark
+        - seaborn
     value: null
+    nullable: true
 
   - handle: width
+    description: "%chart-width-in-pixels12%"
     json_schema:
       type: number
-    description: "Chart width in pixels"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: height
+    description: "%chart-height-in-pixels12%"
     json_schema:
       type: number
-    description: "Chart height in pixels"
-    nullable: true
     value: null
+    nullable: true
 
 outputs_def:
   - handle: file_path
+    description: "%output-file-path23%"
     json_schema:
       type: string
-    description: "Output file path"
 
   - handle: base64
+    description: "%base64-encoded-chart-for-image-formats3%"
     json_schema:
       type: string
-    description: "Base64 encoded chart (for image formats)"
 
   - handle: html
+    description: "%html-content-for-html-format3%"
     json_schema:
       type: string
-    description: "HTML content (for HTML format)"
 
   - handle: success
+    description: "%whether-the-chart-was-generated-successfully3%"
     json_schema:
       type: boolean
-    description: "Whether the chart was generated successfully"
 
   - handle: metadata
+    description: "%chart-metadata12%"
     json_schema:
       type: object
-    description: "Chart metadata"
 
 executor:
   name: python
@@ -135,6 +135,6 @@ executor:
     entry: __init__.py
     spawn: false
 
-title: "Sankey Diagram"
+title: "%sankey-diagram%"
 icon: ":carbon:flow:"
-description: "Create Sankey diagram to visualize flow relationships and quantities"
+description: "%create-sankey-diagram-to-visualize-flow-relationships-and-quanti%"

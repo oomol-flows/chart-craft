@@ -1,133 +1,132 @@
 inputs_def:
   - handle: data
+    description: "%table-data-array4%"
     json_schema:
       type: array
       items:
         type: object
-    description: "Table data array"
     nullable: false
 
   - handle: categories
+    description: "%category-dimension-names-will-use-data-columns-if-not-specified%"
     json_schema:
       type: array
       items:
         type: string
-    description: "Category/dimension names (will use data columns if not specified)"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: values
+    description: "%value-field-names-for-each-series%"
     json_schema:
       type: array
       items:
         type: string
-    description: "Value field names for each series"
     nullable: false
 
   - group: Chart Options
     collapsed: true
 
   - handle: series_field
+    description: "%field-name-for-series-grouping-optional%"
     json_schema:
       type: string
-    description: "Field name for series grouping (optional)"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: title
+    description: "%chart-title11%"
     json_schema:
       type: string
-    description: "Chart title"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: fill_area
+    description: "%fill-the-area-under-the-radar-line%"
     json_schema:
       type: boolean
-    description: "Fill the area under the radar line"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: range_max
+    description: "%maximum-value-for-the-radar-chart-range-auto-calculated-if-not-s%"
     json_schema:
       type: number
-    description: "Maximum value for the radar chart range (auto-calculated if not
-      specified)"
-    nullable: true
     value: null
+    nullable: true
 
   - group: Output Options
     collapsed: true
 
   - handle: output_format
+    description: "%output-format-png-svg-html2%"
     json_schema:
       type: string
       enum:
-        - "png"
-        - "svg"
-        - "html"
-    description: "Output format (png, svg, html)"
-    nullable: true
+        - png
+        - svg
+        - html
     value: null
+    nullable: true
 
   - handle: output_path
+    description: "%output-file-path20%"
     json_schema:
       type: string
-    description: "Output file path"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: theme
+    description: "%chart-theme11%"
     json_schema:
       type: string
       enum:
-        - "plotly"
-        - "plotly_white"
-        - "plotly_dark"
-        - "seaborn"
-    description: "Chart theme"
-    nullable: true
+        - plotly
+        - plotly_white
+        - plotly_dark
+        - seaborn
     value: null
+    nullable: true
 
   - handle: width
+    description: "%chart-width-in-pixels11%"
     json_schema:
       type: number
-    description: "Chart width in pixels"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: height
+    description: "%chart-height-in-pixels11%"
     json_schema:
       type: number
-    description: "Chart height in pixels"
-    nullable: true
     value: null
+    nullable: true
 
 outputs_def:
   - handle: file_path
+    description: "%output-file-path21%"
     json_schema:
       type: string
-    description: "Output file path"
 
   - handle: base64
+    description: "%base64-encoded-chart-for-image-formats2%"
     json_schema:
       type: string
-    description: "Base64 encoded chart (for image formats)"
 
   - handle: html
+    description: "%html-content-for-html-format2%"
     json_schema:
       type: string
-    description: "HTML content (for HTML format)"
 
   - handle: success
+    description: "%whether-the-chart-was-generated-successfully2%"
     json_schema:
       type: boolean
-    description: "Whether the chart was generated successfully"
 
   - handle: metadata
+    description: "%chart-metadata11%"
     json_schema:
       type: object
-    description: "Chart metadata"
 
 executor:
   name: python
@@ -135,6 +134,6 @@ executor:
     entry: __init__.py
     spawn: false
 
-title: "Radar Chart"
+title: "%radar-chart%"
 icon: ":carbon:chart-radar:"
-description: "Create radar chart for multi-dimensional comparison"
+description: "%create-radar-chart-for-multi-dimensional-comparison%"

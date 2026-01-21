@@ -1,141 +1,141 @@
 inputs_def:
   - handle: data
+    description: "%table-data-array8%"
     json_schema:
       type: array
       items:
         type: object
-    description: "Table data array"
     nullable: false
 
   - handle: category
+    description: "%category-field-name-x-axis%"
     json_schema:
       type: string
-    description: "Category field name (X-axis)"
     nullable: false
 
   - handle: value
+    description: "%value-field-name%"
     json_schema:
       type: string
-    description: "Value field name"
     nullable: false
 
   - handle: measure_type
+    description: "%measure-type-field-optional-values-absolute-relative-total%"
     json_schema:
       type: string
-    description: "Measure type field (optional, values: 'absolute', 'relative', 'total')"
-    nullable: true
     value: null
+    nullable: true
 
   - group: Chart Options
     collapsed: true
 
   - handle: title
+    description: "%chart-title15%"
     json_schema:
       type: string
-    description: "Chart title"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: x_axis_label
+    description: "%x-axis-label5%"
     json_schema:
       type: string
-    description: "X-axis label"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: y_axis_label
+    description: "%y-axis-label5%"
     json_schema:
       type: string
-    description: "Y-axis label"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: show_connector
+    description: "%show-connector-lines-between-bars%"
     json_schema:
       type: boolean
-    description: "Show connector lines between bars"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: show_total
+    description: "%show-total-bar-at-the-end%"
     json_schema:
       type: boolean
-    description: "Show total bar at the end"
-    nullable: true
     value: null
+    nullable: true
 
   - group: Output Options
     collapsed: true
 
   - handle: output_format
+    description: "%output-format-png-svg-html5%"
     json_schema:
       type: string
       enum:
-        - "png"
-        - "svg"
-        - "html"
-    description: "Output format (png, svg, html)"
-    nullable: true
+        - png
+        - svg
+        - html
     value: null
+    nullable: true
 
   - handle: output_path
+    description: "%output-file-path28%"
     json_schema:
       type: string
-    description: "Output file path"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: theme
+    description: "%chart-theme15%"
     json_schema:
       type: string
       enum:
-        - "plotly"
-        - "plotly_white"
-        - "plotly_dark"
-        - "seaborn"
-    description: "Chart theme"
-    nullable: true
+        - plotly
+        - plotly_white
+        - plotly_dark
+        - seaborn
     value: null
+    nullable: true
 
   - handle: width
+    description: "%chart-width-in-pixels15%"
     json_schema:
       type: number
-    description: "Chart width in pixels"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: height
+    description: "%chart-height-in-pixels15%"
     json_schema:
       type: number
-    description: "Chart height in pixels"
-    nullable: true
     value: null
+    nullable: true
 
 outputs_def:
   - handle: file_path
+    description: "%output-file-path29%"
     json_schema:
       type: string
-    description: "Output file path"
 
   - handle: base64
+    description: "%base64-encoded-chart-for-image-formats5%"
     json_schema:
       type: string
-    description: "Base64 encoded chart (for image formats)"
 
   - handle: html
+    description: "%html-content-for-html-format5%"
     json_schema:
       type: string
-    description: "HTML content (for HTML format)"
 
   - handle: success
+    description: "%whether-the-chart-was-generated-successfully5%"
     json_schema:
       type: boolean
-    description: "Whether the chart was generated successfully"
 
   - handle: metadata
+    description: "%chart-metadata15%"
     json_schema:
       type: object
-    description: "Chart metadata"
 
 executor:
   name: python
@@ -143,6 +143,6 @@ executor:
     entry: __init__.py
     spawn: false
 
-title: "Waterfall Chart"
+title: "%waterfall-chart%"
 icon: ":carbon:chart-waterfall:"
-description: "Create waterfall chart to visualize cumulative effect of sequential values"
+description: "%create-waterfall-chart-to-visualize-cumulative-effect-of-sequent%"

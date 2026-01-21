@@ -1,149 +1,149 @@
 inputs_def:
   - handle: data
+    description: "%table-data-array6%"
     json_schema:
       type: array
       items:
         type: object
-    description: "Table data array"
     nullable: false
 
   - handle: x
+    description: "%x-axis-field%"
     json_schema:
       type: string
-    description: "X-axis field"
     nullable: false
 
   - handle: y
+    description: "%y-axis-field%"
     json_schema:
       type: string
-    description: "Y-axis field"
     nullable: false
 
   - group: Chart Style
     collapsed: true
 
   - handle: size
+    description: "%bubble-size-field-optional-for-bubble-chart%"
     json_schema:
       type: string
-    description: "Bubble size field (optional, for bubble chart)"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: color
+    description: "%color-grouping-field-optional%"
     json_schema:
       type: string
-    description: "Color grouping field (optional)"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: showTrendLine
+    description: "%show-trend-line2%"
     json_schema:
       type: boolean
-    description: "Show trend line"
-    value: null
+    value:
     nullable: true
 
   - handle: showCorrelation
+    description: "%show-correlation-coefficient%"
     json_schema:
       type: boolean
-    description: "Show correlation coefficient"
-    value: null
+    value:
     nullable: true
 
   - handle: pointSize
+    description: "%point-size-in-pixels%"
     json_schema:
       type: number
-    description: "Point size in pixels"
-    value: null
+    value:
     nullable: true
 
   - handle: pointOpacity
+    description: "%point-opacity-0-1%"
     json_schema:
       type: number
-    description: "Point opacity (0-1)"
-    value: null
+    value:
     nullable: true
 
   - handle: title
+    description: "%chart-title13%"
     json_schema:
       type: string
-    description: "Chart title"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: xAxisLabel
+    description: "%x-axis-label4%"
     json_schema:
       type: string
-    description: "X-axis label"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: yAxisLabel
+    description: "%y-axis-label4%"
     json_schema:
       type: string
-    description: "Y-axis label"
-    nullable: true
     value: null
+    nullable: true
 
   - group: Output Options
     collapsed: true
 
   - handle: outputFormat
+    description: "%output-format10%"
     json_schema:
       type: string
       enum:
-        - "png"
-        - "svg"
-        - "html"
-    description: "Output format"
-    value: null
+        - png
+        - svg
+        - html
+    value:
     nullable: true
 
   - handle: outputPath
+    description: "%output-file-path24%"
     json_schema:
       type: string
-    description: "Output file path"
-    nullable: true
     value: null
+    nullable: true
 
   - handle: theme
+    description: "%chart-theme13%"
     json_schema:
       type: string
       enum:
-        - "default"
-        - "dark"
-        - "light"
-    description: "Chart theme"
-    value: null
+        - default
+        - dark
+        - light
+    value:
     nullable: true
 
   - handle: width
+    description: "%chart-width-in-pixels13%"
     json_schema:
       type: number
-    description: "Chart width in pixels"
-    value: null
+    value:
     nullable: true
 
   - handle: height
+    description: "%chart-height-in-pixels13%"
     json_schema:
       type: number
-    description: "Chart height in pixels"
-    value: null
+    value:
     nullable: true
 
 outputs_def:
   - handle: filePath
-    description: "Output file path"
+    description: "%output-file-path25%"
     json_schema:
       type: string
 
   - handle: success
-    description: "Whether generation was successful"
+    description: "%whether-generation-was-successful5%"
     json_schema:
       type: boolean
 
   - handle: metadata
-    description: "Chart metadata"
+    description: "%chart-metadata13%"
     json_schema:
       type: object
 
@@ -153,7 +153,6 @@ executor:
     entry: __init__.py
     spawn: false
 
-title: "Scatter Chart"
+title: "%scatter-chart%"
 icon: ":carbon:chart-scatter:"
-description: "Create scatter plots or bubble charts to analyze correlations
-  between variables, with trend line support"
+description: "%create-scatter-plots-or-bubble-charts-to-analyze-correlations-be%"

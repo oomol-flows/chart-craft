@@ -115,17 +115,17 @@ inputs_def:
 
 outputs_def:
   - handle: filePath
-    description: "Output file path"
+    description: "%output-file-path19%"
     json_schema:
       type: string
 
   - handle: success
-    description: "Whether generation was successful"
+    description: "%whether-generation-was-successful4%"
     json_schema:
       type: boolean
 
   - handle: metadata
-    description: "Chart metadata"
+    description: "%chart-metadata10%"
     json_schema:
       type: object
 
