@@ -28,28 +28,28 @@ inputs_def:
     description: "%chart-title%"
     json_schema:
       type: string
-    value: null
+    value:
     nullable: true
 
   - handle: stacked
     description: "%create-stacked-area-chart%"
     json_schema:
       type: boolean
-    value: null
+    value:
     nullable: true
 
   - handle: normalized
     description: "%normalize-to-100-percent-stacked%"
     json_schema:
       type: boolean
-    value: null
+    value:
     nullable: true
 
   - handle: smooth
     description: "%smooth-curve-lines%"
     json_schema:
       type: boolean
-    value: null
+    value:
     nullable: true
 
   - handle: opacity
@@ -58,7 +58,7 @@ inputs_def:
       type: number
       minimum: 0
       maximum: 1
-    value: null
+    value:
     nullable: true
 
   - group: Output Options
@@ -72,7 +72,7 @@ inputs_def:
         - png
         - svg
         - html
-    value: null
+    value:
     nullable: true
 
   - handle: outputPath
@@ -91,7 +91,7 @@ inputs_def:
           - name: HTML
             extensions:
               - html
-    value: null
+    value:
     nullable: true
 
   - handle: theme
@@ -103,21 +103,21 @@ inputs_def:
         - plotly_white
         - plotly_dark
         - seaborn
-    value: null
+    value:
     nullable: true
 
   - handle: width
     description: "%chart-width-in-pixels%"
     json_schema:
       type: number
-    value: null
+    value:
     nullable: true
 
   - handle: height
     description: "%chart-height-in-pixels%"
     json_schema:
       type: number
-    value: null
+    value:
     nullable: true
 
 outputs_def:
