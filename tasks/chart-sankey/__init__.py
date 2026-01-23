@@ -39,7 +39,7 @@ async def main(params: Inputs, context: Context) -> Outputs:
     value_field = params.get("value")
     color_field = params.get("color_field")
     title = params.get("title") or "Sankey Diagram"
-    output_format = params.get("output_format") or "html"
+    output_format = params.get("outputFormat") or "png"
     output_path = params.get("output_path")
     theme = params.get("theme") or "plotly_white"
     width = params.get("width") or 1000

@@ -41,7 +41,7 @@ async def main(params: Inputs, context: Context) -> Outputs:
     title = params.get("title") or "Waterfall Chart"
     x_label = params.get("x_axis_label") or ""
     y_label = params.get("y_axis_label") or ""
-    output_format = params.get("output_format") or "html"
+    output_format = params.get("outputFormat") or "png"
     output_path = params.get("output_path")
     theme = params.get("theme") or "plotly_white"
     width = params.get("width") or 800

@@ -38,7 +38,7 @@ async def main(params: Inputs, context: Context) -> Outputs:
         normalized = params.get("normalized", False)
         smooth = params.get("smooth", False)
         opacity = params.get("opacity", 0.6)
-        output_format = params.get("outputFormat") or "html"
+        output_format = params.get("outputFormat") or "png"
         output_path = params.get("outputPath")
         theme = params.get("theme") or "plotly_white"
         width = params.get("width") or 800

@@ -36,7 +36,7 @@ async def main(params: Inputs, context: Context) -> Outputs:
         dual_axis = params.get("dualAxis", False)
         left_axis_label = params.get("leftAxisLabel")
         right_axis_label = params.get("rightAxisLabel")
-        output_format = params.get("outputFormat") or "html"
+        output_format = params.get("outputFormat") or "png"
         output_path = params.get("outputPath")
         theme = params.get("theme") or "plotly_white"
         width = params.get("width") or 800
