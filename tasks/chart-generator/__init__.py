@@ -232,11 +232,8 @@ async def main(params: Inputs, context: Context) -> Outputs:
     else:
         raise ValueError(f"Unsupported output format: {output_format}")
 
-    # Show preview for HTML
-    if output_format == "html":
-        context.preview({"type": "iframe", "data": output_path})
-    elif output_format in ["png", "svg"]:
-        context.preview({"type": "image", "data": output_path})
+    # Show preview
+    fig.show()
 
     # Get file size
     file_size = os.path.getsize(output_path)
