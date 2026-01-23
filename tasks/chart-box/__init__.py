@@ -36,7 +36,7 @@ async def main(params: Inputs, context: Context) -> Outputs:
         orientation = params.get("orientation") or "vertical"
         show_outliers = params.get("showOutliers", True)
         show_mean = params.get("showMean", False)
-        output_format = params.get("outputFormat") or "png"
+        output_format = params.get("outputFormat") or "html"
         output_path = params.get("outputPath")
         theme = params.get("theme") or "plotly_white"
         width = params.get("width") or 800

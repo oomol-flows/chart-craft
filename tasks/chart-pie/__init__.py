@@ -137,7 +137,7 @@ async def main(params: Inputs, context: Context) -> Outputs:
     )
 
     # Output
-    output_format = params.get("outputFormat") or "png"
+    output_format = params.get("outputFormat") or "html"
     output_path = params.get("outputPath")
 
     if not output_path:

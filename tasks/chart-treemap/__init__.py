@@ -40,7 +40,7 @@ async def main(params: Inputs, context: Context) -> Outputs:
     parents_field = params.get("parents")
     color_field = params.get("color_field")
     title = params.get("title") or "Treemap Chart"
-    output_format = params.get("outputFormat") or "png"
+    output_format = params.get("outputFormat") or "html"
     output_path = params.get("output_path")
     theme = params.get("theme") or "plotly_white"
     width = params.get("width") or 800

@@ -38,7 +38,7 @@ async def main(params: Inputs, context: Context) -> Outputs:
         color_scale = params.get("colorScale") or "sequential"
         color_scheme = params.get("colorScheme") or "Blues"
         show_values = params.get("showValues") or False
-        output_format = params.get("outputFormat") or "png"
+        output_format = params.get("outputFormat") or "html"
         output_path = params.get("outputPath")
         theme = params.get("theme") or "plotly_white"
         width = params.get("width") or 800

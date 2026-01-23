@@ -38,7 +38,7 @@ async def main(params: Inputs, context: Context) -> Outputs:
         cumulative = params.get("cumulative", False)
         normalized = params.get("normalized", False)
         show_kde = params.get("showKDE", False)
-        output_format = params.get("outputFormat") or "png"
+        output_format = params.get("outputFormat") or "html"
         output_path = params.get("outputPath")
         theme = params.get("theme") or "plotly_white"
         width = params.get("width") or 800
