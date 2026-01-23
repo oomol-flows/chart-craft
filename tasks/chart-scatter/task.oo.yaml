@@ -26,14 +26,14 @@ inputs_def:
     description: "%bubble-size-field-optional-for-bubble-chart%"
     json_schema:
       type: string
-    value: null
+    value:
     nullable: true
 
   - handle: color
     description: "%color-grouping-field-optional%"
     json_schema:
       type: string
-    value: null
+    value:
     nullable: true
 
   - handle: showTrendLine
@@ -68,21 +68,21 @@ inputs_def:
     description: "%chart-title13%"
     json_schema:
       type: string
-    value: null
+    value:
     nullable: true
 
   - handle: xAxisLabel
     description: "%x-axis-label4%"
     json_schema:
       type: string
-    value: null
+    value:
     nullable: true
 
   - handle: yAxisLabel
     description: "%y-axis-label4%"
     json_schema:
       type: string
-    value: null
+    value:
     nullable: true
 
   - group: Output Options
@@ -103,7 +103,7 @@ inputs_def:
     description: "%output-file-path24%"
     json_schema:
       type: string
-    value: null
+    value:
     nullable: true
 
   - handle: theme

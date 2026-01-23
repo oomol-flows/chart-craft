@@ -19,14 +19,15 @@ inputs_def:
       type: string
     nullable: false
 
+  - group: Chart Options
+    collapsed: true
+
   - handle: value
     description: "%flow-value-field-name%"
     json_schema:
       type: string
-    nullable: false
-
-  - group: Chart Options
-    collapsed: true
+    value: null
+    nullable: true
 
   - handle: color_field
     description: "%field-name-for-link-color-mapping%"

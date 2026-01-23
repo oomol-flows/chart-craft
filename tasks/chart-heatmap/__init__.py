@@ -4,7 +4,7 @@ class Inputs(typing.TypedDict):
     data: list[dict]
     xAxis: str
     yAxis: str
-    value: str
+    value: str | None
     title: str | None
     colorScale: typing.Literal["sequential", "diverging", "categorical"] | None
     colorScheme: typing.Literal["Blues", "Reds", "Greens", "Viridis", "RdBu", "RdYlGn"] | None
@@ -32,7 +32,7 @@ async def main(params: Inputs, context: Context) -> Outputs:
         data = params["data"]
         x_axis = params["xAxis"]
         y_axis = params["yAxis"]
-        value_field = params["value"]
+        value_field = params.get("value")
 
         title = params.get("title") or "Heatmap"
         color_scale = params.get("colorScale") or "sequential"
@@ -55,7 +55,16 @@ async def main(params: Inputs, context: Context) -> Outputs:
             raise ValueError(f"X-axis field '{x_axis}' not found in data")
         if y_axis not in df.columns:
             raise ValueError(f"Y-axis field '{y_axis}' not found in data")
-        if value_field not in df.columns:
+
+        # Auto-select value field if not specified
+        if not value_field:
+            # Find first numeric column that's not x or y axis
+            numeric_cols = df.select_dtypes(include=['number']).columns.tolist()
+            available_cols = [col for col in numeric_cols if col not in [x_axis, y_axis]]
+            if not available_cols:
+                raise ValueError("No numeric value field found in data (excluding axis fields)")
+            value_field = available_cols[0]
+        elif value_field not in df.columns:
             raise ValueError(f"Value field '{value_field}' not found in data")
 
         # Create pivot table for heatmap

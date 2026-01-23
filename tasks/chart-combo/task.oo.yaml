@@ -46,28 +46,28 @@ inputs_def:
     description: "%chart-title4%"
     json_schema:
       type: string
-    value: null
+    value:
     nullable: true
 
   - handle: dualAxis
     description: "%enable-dual-y-axis%"
     json_schema:
       type: boolean
-    value: null
+    value:
     nullable: true
 
   - handle: leftAxisLabel
     description: "%left-y-axis-label%"
     json_schema:
       type: string
-    value: null
+    value:
     nullable: true
 
   - handle: rightAxisLabel
     description: "%right-y-axis-label%"
     json_schema:
       type: string
-    value: null
+    value:
     nullable: true
 
   - group: Output Options
@@ -81,7 +81,7 @@ inputs_def:
         - png
         - svg
         - html
-    value: null
+    value:
     nullable: true
 
   - handle: outputPath
@@ -100,7 +100,7 @@ inputs_def:
           - name: HTML
             extensions:
               - html
-    value: null
+    value:
     nullable: true
 
   - handle: theme
@@ -112,21 +112,21 @@ inputs_def:
         - plotly_white
         - plotly_dark
         - seaborn
-    value: null
+    value:
     nullable: true
 
   - handle: width
     description: "%chart-width-in-pixels4%"
     json_schema:
       type: number
-    value: null
+    value:
     nullable: true
 
   - handle: height
     description: "%chart-height-in-pixels4%"
     json_schema:
       type: number
-    value: null
+    value:
     nullable: true
 
 outputs_def:

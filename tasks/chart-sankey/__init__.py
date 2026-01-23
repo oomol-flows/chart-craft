@@ -4,7 +4,7 @@ class Inputs(typing.TypedDict):
     data: list[dict]
     source: str
     target: str
-    value: str
+    value: str | None
     color_field: str | None
     title: str | None
     node_thickness: float | None
@@ -36,7 +36,7 @@ async def main(params: Inputs, context: Context) -> Outputs:
     data = params["data"]
     source_field = params["source"]
     target_field = params["target"]
-    value_field = params["value"]
+    value_field = params.get("value")
     color_field = params.get("color_field")
     title = params.get("title") or "Sankey Diagram"
     output_format = params.get("output_format") or "html"
@@ -59,8 +59,15 @@ async def main(params: Inputs, context: Context) -> Outputs:
         raise ValueError(f"Source field '{source_field}' not found in data")
     if target_field not in df.columns:
         raise ValueError(f"Target field '{target_field}' not found in data")
-    if value_field not in df.columns:
-        raise ValueError(f"Value field '{value_field}' not found in data")
+
+    # Handle value field - use count if not specified
+    if value_field:
+        if value_field not in df.columns:
+            raise ValueError(f"Value field '{value_field}' not found in data")
+        values_data = df[value_field].tolist()
+    else:
+        # Use count (1 for each link) if value field not specified
+        values_data = [1] * len(df)
 
     # Create node labels (unique list of all sources and targets)
     all_nodes = list(set(df[source_field].tolist() + df[target_field].tolist()))
@@ -69,7 +76,7 @@ async def main(params: Inputs, context: Context) -> Outputs:
     # Map sources and targets to node indices
     sources = [node_dict[source] for source in df[source_field]]
     targets = [node_dict[target] for target in df[target_field]]
-    values = df[value_field].tolist()
+    values = values_data
 
     # Handle link colors
     if color_field and color_field in df.columns:

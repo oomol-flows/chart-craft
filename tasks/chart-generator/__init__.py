@@ -99,16 +99,34 @@ def create_chart(df: pd.DataFrame, chart_type: str, params: Inputs) -> go.Figure
     y = params.get("y")
     title = params.get("title") or ""
 
-    if chart_type == "bar":
-        fig = px.bar(df, x=x, y=y, title=title)
-    elif chart_type == "line":
-        fig = px.line(df, x=x, y=y, title=title)
+    # Auto-select columns if not specified
+    if not x or not y:
+        numerical_cols = df.select_dtypes(include=['number']).columns.tolist()
+        categorical_cols = df.select_dtypes(include=['object', 'category']).columns.tolist()
+
+        # Prefer categorical for x-axis, numerical for y-axis
+        if not x:
+            x = categorical_cols[0] if categorical_cols else (numerical_cols[0] if numerical_cols else df.columns[0])
+        if not y:
+            y = numerical_cols[0] if numerical_cols else df.columns[1] if len(df.columns) > 1 else df.columns[0]
+
+    # For charts that use all columns, filter to numerical only
+    if chart_type in ["bar", "line", "area", "scatter"]:
+        # Get color parameter if specified
+        color = params.get("series")
+
+        if chart_type == "bar":
+            fig = px.bar(df, x=x, y=y, title=title, color=color)
+        elif chart_type == "line":
+            fig = px.line(df, x=x, y=y, title=title, color=color)
+        elif chart_type == "area":
+            fig = px.area(df, x=x, y=y, title=title, color=color)
+        elif chart_type == "scatter":
+            fig = px.scatter(df, x=x, y=y, title=title, color=color)
+        else:
+            fig = px.bar(df, x=x, y=y, title=title, color=color)
     elif chart_type == "pie":
         fig = px.pie(df, names=x, values=y, title=title)
-    elif chart_type == "scatter":
-        fig = px.scatter(df, x=x, y=y, title=title)
-    elif chart_type == "area":
-        fig = px.area(df, x=x, y=y, title=title)
     else:
         # Default to bar chart
         fig = px.bar(df, x=x, y=y, title=title)
