@@ -8,7 +8,6 @@ class Inputs(typing.TypedDict):
     cumulative: bool | None
     normalized: bool | None
     showKDE: bool | None
-    outputFormat: typing.Literal["png", "svg", "html"] | None
     outputPath: str | None
     theme: typing.Literal["plotly", "plotly_white", "plotly_dark", "seaborn"] | None
     width: float | None
@@ -37,9 +36,7 @@ async def main(params: Inputs, context: Context) -> Outputs:
         bins = params.get("bins") or 0
         cumulative = params.get("cumulative", False)
         normalized = params.get("normalized", False)
-        show_kde = params.get("showKDE", False)
-        output_format = params.get("outputFormat") or "html"
-        output_path = params.get("outputPath")
+        show_kde = params.get("showKDE", False)        output_path = params.get("outputPath")
         theme = params.get("theme") or "plotly_white"
         width = params.get("width") or 800
         height = params.get("height") or 600
@@ -112,18 +109,12 @@ async def main(params: Inputs, context: Context) -> Outputs:
         # Determine output path
         if not output_path:
             output_dir = context.session_dir
-            filename = f"histogram.{output_format}"
+            filename = f"histogram.html"
             output_path = os.path.join(output_dir, filename)
 
         # Save chart
-        if output_format == "html":
-            fig.write_html(output_path)
-        elif output_format == "png":
-            fig.write_image(output_path, format="png")
-        elif output_format == "svg":
-            fig.write_image(output_path, format="svg")
-        else:
-            raise ValueError(f"Unsupported output format: {output_format}")
+    # Save chart as HTML
+    fig.write_html(output_path)
 
         # Calculate statistics
         stats = values.describe()
@@ -146,7 +137,7 @@ async def main(params: Inputs, context: Context) -> Outputs:
             },
             "width": width,
             "height": height,
-            "format": output_format
+            "format": "html"
         }
 
         return {

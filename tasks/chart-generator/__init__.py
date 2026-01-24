@@ -12,7 +12,6 @@ class Inputs(typing.TypedDict):
     interactive: bool | None
     showLegend: bool | None
     showGrid: bool | None
-    outputFormat: typing.Literal["png", "svg", "html", "json"] | None
     outputPath: str | None
     width: float | None
     height: float | None
@@ -208,29 +207,18 @@ async def main(params: Inputs, context: Context) -> Outputs:
             fig.update_yaxes(showgrid=False)
 
     # Output
-    output_format = params.get("outputFormat") or "html"
     output_path = params.get("outputPath")
 
     if not output_path:
         # Auto-generate path
-        filename = f"chart_{chart_type}.{output_format}"
+        filename = f"chart_{chart_type}.html"
         output_path = os.path.join(context.session_dir, filename)
 
     # Ensure directory exists
     Path(output_path).parent.mkdir(parents=True, exist_ok=True)
 
-    # Save chart
-    if output_format == "html":
-        fig.write_html(output_path)
-    elif output_format == "png":
-        fig.write_image(output_path, format="png")
-    elif output_format == "svg":
-        fig.write_image(output_path, format="svg")
-    elif output_format == "json":
-        with open(output_path, "w") as f:
-            f.write(fig.to_json())
-    else:
-        raise ValueError(f"Unsupported output format: {output_format}")
+    # Save chart as HTML
+    fig.write_html(output_path)
 
     # Show preview
     fig.show()
@@ -247,7 +235,7 @@ async def main(params: Inputs, context: Context) -> Outputs:
         "metadata": {
             "width": width,
             "height": height,
-            "format": output_format,
+            "format": "html",
             "fileSize": file_size_str,
             "dataPoints": len(df)
         }

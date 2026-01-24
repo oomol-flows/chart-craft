@@ -101,22 +101,16 @@ inputs_def:
   - group: Output Options
     collapsed: true
 
-  - handle: outputFormat
-    description: "%output-format2%"
-    json_schema:
-      type: string
-      enum:
-        - png
-        - svg
-        - html
-    value:
-    nullable: true
-
   - handle: outputPath
     description: "%output-file-path3%"
     json_schema:
       type: string
-    value:
+      ui:widget: save
+      ui:options:
+        filters:
+          - name: HTML
+            extensions:
+              - html
     nullable: true
 
   - handle: theme

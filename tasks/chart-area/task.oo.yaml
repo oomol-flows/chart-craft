@@ -22,7 +22,7 @@ inputs_def:
     nullable: false
 
   - group: Chart Style
-    collapsed: true
+    collapsed: false
 
   - handle: title
     description: "%chart-title%"
@@ -62,18 +62,7 @@ inputs_def:
     nullable: true
 
   - group: Output Options
-    collapsed: true
-
-  - handle: outputFormat
-    description: "%output-format%"
-    json_schema:
-      type: string
-      enum:
-        - png
-        - svg
-        - html
-    value:
-    nullable: true
+    collapsed: false
 
   - handle: outputPath
     description: "%output-file-path%"
@@ -82,12 +71,6 @@ inputs_def:
       ui:widget: save
       ui:options:
         filters:
-          - name: PNG
-            extensions:
-              - png
-          - name: SVG
-            extensions:
-              - svg
           - name: HTML
             extensions:
               - html

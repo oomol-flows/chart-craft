@@ -73,21 +73,16 @@ inputs_def:
   - group: Output Options
     collapsed: true
 
-  - handle: output_format
-    description: "%output-format-png-svg-html%"
-    json_schema:
-      type: string
-      enum:
-        - png
-        - svg
-        - html
-    value: null
-    nullable: true
-
   - handle: output_path
     description: "%output-file-path9%"
     json_schema:
       type: string
+      ui:widget: save
+      ui:options:
+        filters:
+          - name: HTML
+            extensions:
+              - html
     value: null
     nullable: true
 

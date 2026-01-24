@@ -8,7 +8,6 @@ class Inputs(typing.TypedDict):
     title: str | None
     fill_area: bool | None
     range_max: float | None
-    output_format: typing.Literal["png", "svg", "html"] | None
     output_path: str | None
     theme: typing.Literal["plotly", "plotly_white", "plotly_dark", "seaborn"] | None
     width: float | None
@@ -36,9 +35,7 @@ async def main(params: Inputs, context: Context) -> Outputs:
     categories = params.get("categories")
     value_fields = params["values"]
     series_field = params.get("series_field")
-    title = params.get("title") or "Radar Chart"
-    output_format = params.get("outputFormat") or "html"
-    output_path = params.get("output_path")
+    title = params.get("title") or "Radar Chart"    output_path = params.get("output_path")
     theme = params.get("theme") or "plotly_white"
     width = params.get("width") or 800
     height = params.get("height") or 600
@@ -127,7 +124,7 @@ async def main(params: Inputs, context: Context) -> Outputs:
     if not output_path:
         output_dir = context.session_dir
         os.makedirs(output_dir, exist_ok=True)
-        filename = f"radar_chart.{output_format}"
+        filename = f"radar_chart.html"
         output_path = os.path.join(output_dir, filename)
     else:
         os.makedirs(os.path.dirname(output_path), exist_ok=True)
@@ -155,7 +152,7 @@ async def main(params: Inputs, context: Context) -> Outputs:
         "series": len(fig.data),
         "width": width,
         "height": height,
-        "format": output_format,
+        "format": "html",
         "theme": theme,
         "range_max": range_max
     }

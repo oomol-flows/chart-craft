@@ -9,7 +9,6 @@ class Inputs(typing.TypedDict):
     title: str | None
     node_thickness: float | None
     node_pad: float | None
-    output_format: typing.Literal["png", "svg", "html"] | None
     output_path: str | None
     theme: typing.Literal["plotly", "plotly_white", "plotly_dark", "seaborn"] | None
     width: float | None
@@ -38,9 +37,7 @@ async def main(params: Inputs, context: Context) -> Outputs:
     target_field = params["target"]
     value_field = params.get("value")
     color_field = params.get("color_field")
-    title = params.get("title") or "Sankey Diagram"
-    output_format = params.get("outputFormat") or "html"
-    output_path = params.get("output_path")
+    title = params.get("title") or "Sankey Diagram"    output_path = params.get("output_path")
     theme = params.get("theme") or "plotly_white"
     width = params.get("width") or 1000
     height = params.get("height") or 600
@@ -116,7 +113,7 @@ async def main(params: Inputs, context: Context) -> Outputs:
     if not output_path:
         output_dir = context.session_dir
         os.makedirs(output_dir, exist_ok=True)
-        filename = f"sankey_diagram.{output_format}"
+        filename = f"sankey_diagram.html"
         output_path = os.path.join(output_dir, filename)
     else:
         os.makedirs(os.path.dirname(output_path), exist_ok=True)
@@ -146,7 +143,7 @@ async def main(params: Inputs, context: Context) -> Outputs:
         "total_flow": total_flow,
         "width": width,
         "height": height,
-        "format": output_format,
+        "format": "html",
         "theme": theme
     }
 

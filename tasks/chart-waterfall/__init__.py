@@ -10,7 +10,6 @@ class Inputs(typing.TypedDict):
     y_axis_label: str | None
     show_connector: bool | None
     show_total: bool | None
-    output_format: typing.Literal["png", "svg", "html"] | None
     output_path: str | None
     theme: typing.Literal["plotly", "plotly_white", "plotly_dark", "seaborn"] | None
     width: float | None
@@ -40,9 +39,7 @@ async def main(params: Inputs, context: Context) -> Outputs:
     measure_type_field = params.get("measure_type")
     title = params.get("title") or "Waterfall Chart"
     x_label = params.get("x_axis_label") or ""
-    y_label = params.get("y_axis_label") or ""
-    output_format = params.get("outputFormat") or "html"
-    output_path = params.get("output_path")
+    y_label = params.get("y_axis_label") or ""    output_path = params.get("output_path")
     theme = params.get("theme") or "plotly_white"
     width = params.get("width") or 800
     height = params.get("height") or 600
@@ -145,7 +142,7 @@ async def main(params: Inputs, context: Context) -> Outputs:
     if not output_path:
         output_dir = context.session_dir
         os.makedirs(output_dir, exist_ok=True)
-        filename = f"waterfall_chart.{output_format}"
+        filename = f"waterfall_chart.html"
         output_path = os.path.join(output_dir, filename)
     else:
         os.makedirs(os.path.dirname(output_path), exist_ok=True)
@@ -173,7 +170,7 @@ async def main(params: Inputs, context: Context) -> Outputs:
         "total_change": cumulative,
         "width": width,
         "height": height,
-        "format": output_format,
+        "format": "html",
         "theme": theme
     }
 

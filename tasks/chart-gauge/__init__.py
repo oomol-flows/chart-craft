@@ -9,7 +9,6 @@ class Inputs(typing.TypedDict):
     unit: str | None
     gauge_type: typing.Literal["indicator", "angular", "bullet"] | None
     color_ranges: list[dict] | None
-    output_format: typing.Literal["png", "svg", "html"] | None
     output_path: str | None
     theme: typing.Literal["plotly", "plotly_white", "plotly_dark", "seaborn"] | None
     width: float | None
@@ -40,7 +39,6 @@ async def main(params: Inputs, context: Context) -> Outputs:
     unit = params.get("unit") or ""
     gauge_type = params.get("gauge_type") or "angular"
     color_ranges = params.get("color_ranges")
-    output_format = params.get("outputFormat") or "html"
     output_path = params.get("output_path")
     theme = params.get("theme") or "plotly_white"
     width = params.get("width") or 600
@@ -132,23 +130,15 @@ async def main(params: Inputs, context: Context) -> Outputs:
     if not output_path:
         output_dir = context.session_dir
         os.makedirs(output_dir, exist_ok=True)
-        filename = f"gauge_chart.{output_format}"
+        filename = "gauge_chart.html"
         output_path = os.path.join(output_dir, filename)
     else:
         os.makedirs(os.path.dirname(output_path), exist_ok=True)
 
-    # Save chart
-    base64_data = ""
-    html_content = ""
-
-    if output_format == "html":
-        fig.write_html(output_path)
-        with open(output_path, "r", encoding="utf-8") as f:
-            html_content = f.read()
-    elif output_format in ["png", "svg"]:
-        fig.write_image(output_path, format=output_format)
-        with open(output_path, "rb") as f:
-            base64_data = base64.b64encode(f.read()).decode()
+    # Save chart as HTML
+    fig.write_html(output_path)
+    with open(output_path, "r", encoding="utf-8") as f:
+        html_content = f.read()
 
     # Show preview
     fig.show()
@@ -168,13 +158,13 @@ async def main(params: Inputs, context: Context) -> Outputs:
         "unit": unit,
         "width": width,
         "height": height,
-        "format": output_format,
+        "format": "html",
         "theme": theme
     }
 
     return {
         "file_path": output_path,
-        "base64": base64_data,
+        "base64": "",
         "html": html_content,
         "success": True,
         "metadata": metadata

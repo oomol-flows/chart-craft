@@ -9,7 +9,6 @@ class Inputs(typing.TypedDict):
     normalized: bool | None
     smooth: bool | None
     opacity: float | None
-    outputFormat: typing.Literal["png", "svg", "html"] | None
     outputPath: str | None
     theme: typing.Literal["plotly", "plotly_white", "plotly_dark", "seaborn"] | None
     width: float | None
@@ -38,7 +37,6 @@ async def main(params: Inputs, context: Context) -> Outputs:
         normalized = params.get("normalized", False)
         smooth = params.get("smooth", False)
         opacity = params.get("opacity", 0.6)
-        output_format = params.get("outputFormat") or "html"
         output_path = params.get("outputPath")
         theme = params.get("theme") or "plotly_white"
         width = params.get("width") or 800
@@ -115,18 +113,11 @@ async def main(params: Inputs, context: Context) -> Outputs:
         # Determine output path
         if not output_path:
             output_dir = context.session_dir
-            filename = f"area_chart.{output_format}"
+            filename = "area_chart.html"
             output_path = os.path.join(output_dir, filename)
 
-        # Save chart
-        if output_format == "html":
-            fig.write_html(output_path)
-        elif output_format == "png":
-            fig.write_image(output_path, format="png")
-        elif output_format == "svg":
-            fig.write_image(output_path, format="svg")
-        else:
-            raise ValueError(f"Unsupported output format: {output_format}")
+        # Save chart as HTML
+        fig.write_html(output_path)
 
         metadata = {
             "chartType": "area",
@@ -137,7 +128,7 @@ async def main(params: Inputs, context: Context) -> Outputs:
             "smooth": smooth,
             "width": width,
             "height": height,
-            "format": output_format
+            "format": "html"
         }
 
         return {

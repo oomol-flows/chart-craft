@@ -10,7 +10,6 @@ class Inputs(typing.TypedDict):
     showValues: bool | None
     minSlicePercent: float | None
     title: str | None
-    outputFormat: typing.Literal["png", "svg", "html"] | None
     outputPath: str | None
     theme: typing.Literal["default", "dark", "light"] | None
     width: float | None
@@ -136,26 +135,18 @@ async def main(params: Inputs, context: Context) -> Outputs:
         height=height
     )
 
-    # Output
-    output_format = params.get("outputFormat") or "html"
-    output_path = params.get("outputPath")
+    # Output    output_path = params.get("outputPath")
 
     if not output_path:
-        filename = f"pie_chart.{output_format}"
+        filename = f"pie_chart.html"
         output_path = os.path.join(context.session_dir, filename)
 
     # Ensure directory exists
     Path(output_path).parent.mkdir(parents=True, exist_ok=True)
 
     # Save chart
-    if output_format == "html":
-        fig.write_html(output_path)
-    elif output_format == "png":
-        fig.write_image(output_path, format="png")
-    elif output_format == "svg":
-        fig.write_image(output_path, format="svg")
-    else:
-        raise ValueError(f"Unsupported output format: {output_format}")
+    # Save chart as HTML
+    fig.write_html(output_path)
 
     # Show preview
     fig.show()

@@ -8,7 +8,6 @@ class Inputs(typing.TypedDict):
     orientation: typing.Literal["vertical", "horizontal"] | None
     showOutliers: bool | None
     showMean: bool | None
-    outputFormat: typing.Literal["png", "svg", "html"] | None
     outputPath: str | None
     theme: typing.Literal["plotly", "plotly_white", "plotly_dark", "seaborn"] | None
     width: float | None
@@ -36,7 +35,6 @@ async def main(params: Inputs, context: Context) -> Outputs:
         orientation = params.get("orientation") or "vertical"
         show_outliers = params.get("showOutliers", True)
         show_mean = params.get("showMean", False)
-        output_format = params.get("outputFormat") or "html"
         output_path = params.get("outputPath")
         theme = params.get("theme") or "plotly_white"
         width = params.get("width") or 800
@@ -117,18 +115,11 @@ async def main(params: Inputs, context: Context) -> Outputs:
         # Determine output path
         if not output_path:
             output_dir = context.session_dir
-            filename = f"box_plot.{output_format}"
+            filename = "box_plot.html"
             output_path = os.path.join(output_dir, filename)
 
-        # Save chart
-        if output_format == "html":
-            fig.write_html(output_path)
-        elif output_format == "png":
-            fig.write_image(output_path, format="png")
-        elif output_format == "svg":
-            fig.write_image(output_path, format="svg")
-        else:
-            raise ValueError(f"Unsupported output format: {output_format}")
+        # Save chart as HTML
+        fig.write_html(output_path)
 
         # Calculate statistics
         stats = df[value_field].describe()
@@ -149,7 +140,7 @@ async def main(params: Inputs, context: Context) -> Outputs:
             },
             "width": width,
             "height": height,
-            "format": output_format
+            "format": "html"
         }
 
         if category_field:

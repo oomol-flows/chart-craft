@@ -8,7 +8,6 @@ class Inputs(typing.TypedDict):
     dualAxis: bool | None
     leftAxisLabel: str | None
     rightAxisLabel: str | None
-    outputFormat: typing.Literal["png", "svg", "html"] | None
     outputPath: str | None
     theme: typing.Literal["plotly", "plotly_white", "plotly_dark", "seaborn"] | None
     width: float | None
@@ -36,7 +35,6 @@ async def main(params: Inputs, context: Context) -> Outputs:
         dual_axis = params.get("dualAxis", False)
         left_axis_label = params.get("leftAxisLabel")
         right_axis_label = params.get("rightAxisLabel")
-        output_format = params.get("outputFormat") or "html"
         output_path = params.get("outputPath")
         theme = params.get("theme") or "plotly_white"
         width = params.get("width") or 800
@@ -144,18 +142,11 @@ async def main(params: Inputs, context: Context) -> Outputs:
         # Determine output path
         if not output_path:
             output_dir = context.session_dir
-            filename = f"combo_chart.{output_format}"
+            filename = "combo_chart.html"
             output_path = os.path.join(output_dir, filename)
 
-        # Save chart
-        if output_format == "html":
-            fig.write_html(output_path)
-        elif output_format == "png":
-            fig.write_image(output_path, format="png")
-        elif output_format == "svg":
-            fig.write_image(output_path, format="svg")
-        else:
-            raise ValueError(f"Unsupported output format: {output_format}")
+        # Save chart as HTML
+        fig.write_html(output_path)
 
         # Count chart types
         chart_types = {}
@@ -171,7 +162,7 @@ async def main(params: Inputs, context: Context) -> Outputs:
             "chartTypes": chart_types,
             "width": width,
             "height": height,
-            "format": output_format
+            "format": "html"
         }
 
         return {

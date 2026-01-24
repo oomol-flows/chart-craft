@@ -9,7 +9,6 @@ class Inputs(typing.TypedDict):
     colorScale: typing.Literal["sequential", "diverging", "categorical"] | None
     colorScheme: typing.Literal["Blues", "Reds", "Greens", "Viridis", "RdBu", "RdYlGn"] | None
     showValues: bool | None
-    outputFormat: typing.Literal["png", "svg", "html"] | None
     outputPath: str | None
     theme: typing.Literal["plotly", "plotly_white", "plotly_dark", "seaborn"] | None
     width: float | None
@@ -38,7 +37,6 @@ async def main(params: Inputs, context: Context) -> Outputs:
         color_scale = params.get("colorScale") or "sequential"
         color_scheme = params.get("colorScheme") or "Blues"
         show_values = params.get("showValues") or False
-        output_format = params.get("outputFormat") or "html"
         output_path = params.get("outputPath")
         theme = params.get("theme") or "plotly_white"
         width = params.get("width") or 800
@@ -121,18 +119,11 @@ async def main(params: Inputs, context: Context) -> Outputs:
         # Determine output path
         if not output_path:
             output_dir = context.session_dir
-            filename = f"heatmap.{output_format}"
+            filename = "heatmap.html"
             output_path = os.path.join(output_dir, filename)
 
-        # Save chart
-        if output_format == "html":
-            fig.write_html(output_path)
-        elif output_format == "png":
-            fig.write_image(output_path, format="png")
-        elif output_format == "svg":
-            fig.write_image(output_path, format="svg")
-        else:
-            raise ValueError(f"Unsupported output format: {output_format}")
+        # Save chart as HTML
+        fig.write_html(output_path)
 
         # Calculate metadata
         num_x_categories = len(pivot_df.columns)
@@ -152,7 +143,7 @@ async def main(params: Inputs, context: Context) -> Outputs:
             },
             "width": width,
             "height": height,
-            "format": output_format
+            "format": "html"
         }
 
         return {
